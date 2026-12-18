@@ -26,6 +26,7 @@ import {
 } from "@/lib/mock-data";
 import { formatISTTimestamp, generateDocumentHash, cn } from "@/lib/utils";
 import { SignaturePadModal } from "@/components/agreements/SignaturePadModal";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -189,64 +190,56 @@ code{word-break:break-all;font-size:12px;}</style></head>
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
-      {/* Header */}
-      <div className="no-print flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="emerald">Platform Governance</Badge>
-            <Badge variant={isSigned ? "solidEmerald" : "amber"}>
-              {isSigned ? "Signed" : "Pending Signature"}
-            </Badge>
-          </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-            Organisation Agreements &amp; Digital Signatures
-          </h1>
-          <p className="max-w-2xl text-sm text-slate-600">
-            Both Mahal Managers and NGOs maintain their own separate platform
-            agreements. Historical signed records are preserved permanently and never
-            overwritten.
-          </p>
-        </div>
-
-        {/* Scope Switcher: Mahal Manager vs NGO */}
-        <div className="flex flex-wrap gap-2">
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
-            <button
-              type="button"
-              onClick={() => {
-                setAgreementScope("mahal_manager");
-                setTermsAccepted(Boolean(signedAgreement));
-              }}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold cursor-pointer",
-                agreementScope === "mahal_manager"
-                  ? "bg-emerald-700 text-white"
-                  : "text-slate-600 hover:bg-slate-100"
-              )}
-            >
-              <Building2 className="h-3.5 w-3.5" />
-              Mahal Manager Agreement
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAgreementScope("ngo_trust");
-                setActiveTab("current");
-                setTermsAccepted(Boolean(ngoSignedAgreement));
-              }}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold cursor-pointer",
-                agreementScope === "ngo_trust"
-                  ? "bg-emerald-700 text-white"
-                  : "text-slate-600 hover:bg-slate-100"
-              )}
-            >
-              <HeartHandshake className="h-3.5 w-3.5" />
-              NGO Agreement
-            </button>
-          </div>
-        </div>
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      <div className="no-print">
+        <PageHeroBanner
+          imageSrc={
+            isNgoScope
+              ? "/images/benefits-community-sharing.jpg"
+              : "/images/mandapam-dining-bg.jpg"
+          }
+          badge="Platform Governance"
+          secondaryBadge={isSigned ? "Signed" : "Pending Signature"}
+          title="Organisation Agreements & Digital Signatures"
+          subtitle="Both Mahal Managers and NGOs maintain their own separate platform agreements. Historical signed records are preserved permanently and never overwritten."
+          rightSlot={
+            <div className="inline-flex rounded-xl border border-white/20 bg-slate-950/60 p-1 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  setAgreementScope("mahal_manager");
+                  setTermsAccepted(Boolean(signedAgreement));
+                }}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold cursor-pointer",
+                  agreementScope === "mahal_manager"
+                    ? "bg-amber-400 text-slate-950"
+                    : "text-white hover:bg-white/10"
+                )}
+              >
+                <Building2 className="h-3.5 w-3.5" />
+                Mahal Manager
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAgreementScope("ngo_trust");
+                  setActiveTab("current");
+                  setTermsAccepted(Boolean(ngoSignedAgreement));
+                }}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold cursor-pointer",
+                  agreementScope === "ngo_trust"
+                    ? "bg-amber-400 text-slate-950"
+                    : "text-white hover:bg-white/10"
+                )}
+              >
+                <HeartHandshake className="h-3.5 w-3.5" />
+                NGO Agreement
+              </button>
+            </div>
+          }
+        />
       </div>
 
       {/* Sub-navigation Tabs */}

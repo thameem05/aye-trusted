@@ -10,6 +10,7 @@ import {
   getDemoImpactMetrics,
 } from "@/lib/mock-data";
 import { ImpactDashboardSection } from "@/components/impact/ImpactDashboardSection";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -32,40 +33,25 @@ export default function OurImpactPage() {
     allMetrics.find((m) => m.metric_key === "meals_redistributed_confirmed")?.metric_value ?? 0;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 sm:py-14">
-      {/* Header */}
-      <div className="flex flex-col gap-4 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-3xl space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="emerald">Public Impact Ledger</Badge>
-            <Badge variant="amber">Mock / Demo Figures</Badge>
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/hero-food-rescue.jpg"
+        badge="Public Impact Ledger"
+        secondaryBadge="Mock / Demo Figures"
+        title="Our Impact Across Tamil Nadu"
+        subtitle="Every metric displayed on AYE TRUSTED carries an explicit metric_key, plain-language definition, and Asia/Kolkata timestamp—distinguishing donor estimates from NGO-confirmed meal counts."
+        rightSlot={
+          <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-slate-950/60 px-4 py-3 text-xs text-white backdrop-blur-sm">
+            <Clock className="h-4 w-4 text-amber-300" />
+            <div>
+              <p className="font-bold">{DEMO_FORMATTED_IST}</p>
+              <p className="font-mono text-[11px] text-emerald-100">
+                {DEMO_AS_OF_ISO} (Asia/Kolkata)
+              </p>
+            </div>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Our Impact Across Tamil Nadu
-          </h1>
-          <p className="text-base text-slate-600">
-            Every metric displayed on AYE TRUSTED carries an explicit{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">
-              metric_key
-            </code>
-            , plain-language definition, and{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">
-              Asia/Kolkata
-            </code>{" "}
-            timestamp—distinguishing donor estimates from NGO-confirmed meal counts.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 shadow-xs">
-          <Clock className="h-4 w-4 text-emerald-700" />
-          <div>
-            <p className="font-bold text-slate-900">{DEMO_FORMATTED_IST}</p>
-            <p className="font-mono text-[11px] text-slate-500">
-              {DEMO_AS_OF_ISO} (Asia/Kolkata)
-            </p>
-          </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* Expanded Impact Cards with Preview Controls */}
       <ImpactDashboardSection

@@ -11,7 +11,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { TAMIL_NADU_DISTRICTS } from "@/lib/mock-data";
-import { Badge } from "@/components/ui/badge";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -32,21 +32,18 @@ export default function JoinMahalPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/mandapam-dining-bg.jpg"
+        badge="Venue Partner Onboarding"
+        secondaryBadge="Marriage Hall / Mandapam"
+        title="Join AYE TRUSTED as a Mahal / Hall Manager"
+        subtitle="Kalyana Mandapams, convention centres, and community halls across Tamil Nadu can prevent post-banquet food waste with zero liability confusion and instant NGO matching."
+      />
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Guide */}
         <div className="space-y-6 lg:col-span-7">
-          <div className="space-y-3">
-            <Badge variant="emerald">Venue Partner Onboarding</Badge>
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Join AYE TRUSTED as a Mahal / Hall Manager
-            </h1>
-            <p className="text-base leading-relaxed text-slate-600">
-              Kalyana Mandapams, convention centres, and community halls across Tamil
-              Nadu can prevent post-banquet food waste with zero liability confusion and
-              instant NGO matching.
-            </p>
-          </div>
 
           <Card className="border-amber-200 bg-amber-50/60">
             <CardContent className="flex items-start gap-3 p-5">

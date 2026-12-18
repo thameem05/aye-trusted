@@ -119,14 +119,14 @@ export function AdminDashboard() {
   return (
     <div className="space-y-6">
       {/* Admin Navigation Tabs (Section 13) */}
-      <div className="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
         {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setTab(item.id)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors cursor-pointer",
+              "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors cursor-pointer",
               tab === item.id
                 ? "bg-emerald-700 text-white"
                 : "text-slate-600 hover:bg-slate-100"

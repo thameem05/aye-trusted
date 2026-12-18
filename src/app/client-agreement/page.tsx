@@ -21,6 +21,7 @@ import { useAuth } from "@/context/AuthContext";
 import { CLIENT_EVENT_TERMS_SECTIONS } from "@/lib/mock-data";
 import { formatISTTimestamp, generateDocumentHash, cn } from "@/lib/utils";
 import { SignaturePadModal } from "@/components/agreements/SignaturePadModal";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -267,22 +268,14 @@ code{word-break:break-all;font-size:12px;}</style></head>
 
   // ── Main Signing Flow ──
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
-      {/* Header */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="emerald">Client Event Agreement</Badge>
-          <Badge variant="amber">Voluntary Consent Only</Badge>
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Event Registration Undertaking
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-          As the event host / client, you independently decide whether to allow surplus
-          food coordination for your function. The Mahal Manager&apos;s platform
-          agreement is separate — they cannot sign on your behalf.
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/mandapam-dining-bg.jpg"
+        badge="Client Event Agreement"
+        secondaryBadge="Voluntary Consent Only"
+        title="Event Registration Undertaking"
+        subtitle="As the event host / client, you independently decide whether to allow surplus food coordination for your function. The Mahal Manager's platform agreement is separate — they cannot sign on your behalf."
+      />
 
       {/* Legal separation notice */}
       <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5">

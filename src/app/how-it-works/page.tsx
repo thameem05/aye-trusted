@@ -11,25 +11,21 @@ import {
   Truck,
   Building2,
 } from "lucide-react";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 export default function HowItWorksPage() {
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 sm:py-14">
-      {/* Page Header */}
-      <div className="max-w-3xl space-y-3">
-        <Badge variant="emerald">Operational Architecture</Badge>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          How AYE TRUSTED Works — Dual Workflow &amp; Safe Handover
-        </h1>
-        <p className="text-base leading-relaxed text-slate-600">
-          Designed specifically for Tamil Nadu&apos;s wedding halls (Mahals), event
-          caterers, and family celebrations—respecting client privacy while ensuring
-          every rescued meal is verified via Email (SMTP) OTP.
-        </p>
-      </div>
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/mandapam-dining-bg.jpg"
+        badge="Operational Architecture"
+        secondaryBadge="Email (SMTP) OTP"
+        title="How AYE TRUSTED Works — Dual Workflow & Safe Handover"
+        subtitle="Designed specifically for Tamil Nadu's wedding halls (Mahals), event caterers, and family celebrations—respecting client privacy while ensuring every rescued meal is verified via Email (SMTP) OTP."
+      />
 
       {/* Dual Workflow Comparison */}
       <section className="space-y-5" aria-labelledby="dual-workflow-heading">

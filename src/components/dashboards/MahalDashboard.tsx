@@ -225,14 +225,14 @@ export function MahalDashboard() {
       </Card>
 
       {/* Dashboard Area Tabs (Section 3) */}
-      <div className="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
             className={cn(
-              "rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
+              "shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
               tab === t.id
                 ? "bg-emerald-700 text-white"
                 : "text-slate-600 hover:bg-slate-100"

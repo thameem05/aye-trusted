@@ -12,13 +12,13 @@ import {
   LogIn,
   Sparkles,
   AlertCircle,
-  HelpCircle,
   KeyRound,
   CheckCircle2,
   MailCheck,
   Home,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { DEMO_USERS, TAMIL_NADU_DISTRICTS } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -129,27 +129,27 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
-      {/* Step 1: Who Are You? Role Prompt (NO Admin shown publicly) */}
-      <div className="rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 p-6 text-white shadow-sm">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
-            <HelpCircle className="h-4 w-4" />
-            Who Are You? Partner Login
-          </div>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Sign In as Mahal, NGO, or NGO Volunteer
-          </h1>
-          <p className="text-xs text-emerald-100/90 sm:text-sm">
-            Donating surplus food from a home or family function? No login required—go
-            straight to{" "}
-            <Link href="/donate-food" className="font-bold text-amber-300 underline">
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      {/* Step 1: Who Are You? Role Banner with Dynamic Background */}
+      <PageHeroBanner
+        imageSrc={
+          role === "mahal_manager"
+            ? "/images/mandapam-dining-bg.jpg"
+            : "/images/benefits-community-sharing.jpg"
+        }
+        badge="Who Are You? Partner Login"
+        secondaryBadge="Mahal • NGO • Volunteer"
+        title="Sign In as Mahal, NGO, or NGO Volunteer"
+        subtitle="Donating surplus food from a home or family function? No login required — use the Individual Food Donations form."
+        rightSlot={
+          <Link href="/donate-food">
+            <Button variant="amber" size="sm" className="font-bold text-slate-950">
+              <Home className="h-4 w-4" />
               Individual Food Donations
-            </Link>
-            .
-          </p>
-        </div>
-      </div>
+            </Button>
+          </Link>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Auth Form Card */}

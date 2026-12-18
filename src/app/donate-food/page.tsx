@@ -18,6 +18,7 @@ import { TAMIL_NADU_DISTRICTS } from "@/lib/mock-data";
 import type { IndividualDonationReport } from "@/lib/types";
 import { formatISTTimestamp } from "@/lib/utils";
 import { OsmMap } from "@/components/maps/OsmMap";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -143,27 +144,14 @@ export default function DonateFoodPage() {
     : null;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-      {/* Header */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="amber">Individual / Family Donation</Badge>
-          <Badge variant="emerald">Generates Individual Donation Report ID</Badge>
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Donate Surplus Family or Event Food
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-          This form creates an{" "}
-          <strong className="text-slate-900">Individual Donation Report ID</strong>{" "}
-          (<code className="font-mono text-xs text-emerald-800">IDR-TN-...</code>) —
-          completely separate from a{" "}
-          <Link href="/how-it-works" className="text-emerald-700 underline font-semibold">
-            Mahal Event ID
-          </Link>
-          . No login required.
-        </p>
-      </div>
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/hero-food-rescue.jpg"
+        badge="Individual Food Donations"
+        secondaryBadge="Generates Individual Donation Report ID"
+        title="Donate Surplus Family or Event Food"
+        subtitle="Creates an Individual Donation Report ID (IDR-TN-...) — completely separate from a Mahal Event ID. No login or client signature required."
+      />
 
       {/* Receipt View after Submission */}
       {activeReceipt ? (

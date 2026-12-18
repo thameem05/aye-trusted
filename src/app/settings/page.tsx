@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  Settings,
   ShieldCheck,
   Eye,
   EyeOff,
@@ -16,6 +15,7 @@ import {
   UserCog,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { DEMO_USERS } from "@/lib/mock-data";
 import type { MetricPreviewState } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
@@ -79,20 +79,14 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
-      <div className="space-y-2 border-b border-slate-200 pb-6">
-        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
-          <Settings className="h-4 w-4" />
-          Platform Settings
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-          Application Settings &amp; Governance Access
-        </h1>
-        <p className="text-sm text-slate-600">
-          Manage display preferences, local demo storage, profile links, and authorised
-          Admin login inside Settings.
-        </p>
-      </div>
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/hero-food-rescue.jpg"
+        badge="Platform Settings"
+        secondaryBadge="Governance Access"
+        title="Application Settings & Governance Access"
+        subtitle="Manage display preferences, local demo storage, profile links, and authorised Admin login inside Settings."
+      />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left: General & Display Settings */}

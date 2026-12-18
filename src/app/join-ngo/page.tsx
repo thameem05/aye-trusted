@@ -11,7 +11,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { TAMIL_NADU_DISTRICTS } from "@/lib/mock-data";
-import { Badge } from "@/components/ui/badge";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -31,21 +31,18 @@ export default function JoinNgoPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/benefits-community-sharing.jpg"
+        badge="Charitable Partner Onboarding"
+        secondaryBadge="NGOs & Trusts"
+        title="Join AYE TRUSTED as a Verified NGO / Trust"
+        subtitle="Registered charitable trusts, societies, and Section 8 non-profits in Tamil Nadu can claim nearby surplus-food alerts, coordinate their own volunteers, and verify distributions with Email (SMTP) OTP."
+      />
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Info */}
         <div className="space-y-6 lg:col-span-7">
-          <div className="space-y-3">
-            <Badge variant="emerald">Charitable Partner Onboarding</Badge>
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Join AYE TRUSTED as a Verified NGO / Trust
-            </h1>
-            <p className="text-base leading-relaxed text-slate-600">
-              Registered charitable trusts, societies, and Section 8 non-profits in
-              Tamil Nadu can claim nearby surplus-food alerts, coordinate volunteers, and
-              verify distributions with Email (SMTP) OTP.
-            </p>
-          </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Card>

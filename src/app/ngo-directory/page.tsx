@@ -7,7 +7,6 @@ import {
   Users,
   List,
   Map as MapIcon,
-  ShieldCheck,
   HeartHandshake,
   CheckCircle2,
   X,
@@ -17,6 +16,7 @@ import { useAuth } from "@/context/AuthContext";
 import { TAMIL_NADU_DISTRICTS } from "@/lib/mock-data";
 import type { ApprovedNgo } from "@/lib/types";
 import { OsmMap } from "@/components/maps/OsmMap";
+import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -77,55 +77,42 @@ export default function NgoDirectoryPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
-      {/* Header */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-3xl space-y-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="emerald">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Approved &amp; Publicly Consented NGOs Only
-            </Badge>
-            <Badge variant="slate">Tamil Nadu</Badge>
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+      <PageHeroBanner
+        imageSrc="/images/benefits-community-sharing.jpg"
+        badge="Approved & Publicly Consented NGOs Only"
+        secondaryBadge="Tamil Nadu Network"
+        title="Public NGO Directory"
+        subtitle="Browse verified charitable trusts and NGOs across Tamil Nadu that have explicitly opted into public listing. Unapproved applicants and private shelters are automatically excluded."
+        rightSlot={
+          <div className="inline-flex rounded-xl border border-white/20 bg-slate-950/60 p-1 backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                viewMode === "list"
+                  ? "bg-amber-400 text-slate-950"
+                  : "text-white hover:bg-white/10"
+              }`}
+            >
+              <List className="h-4 w-4" />
+              List ({filteredNgos.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("map")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                viewMode === "map"
+                  ? "bg-amber-400 text-slate-950"
+                  : "text-white hover:bg-white/10"
+              }`}
+            >
+              <MapIcon className="h-4 w-4" />
+              Map (OSM)
+            </button>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Public NGO Directory
-          </h1>
-          <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-            Browse verified charitable trusts and NGOs across Tamil Nadu that have
-            explicitly opted into public listing. Unapproved applicants and private
-            shelters without listing consent are automatically excluded.
-          </p>
-        </div>
-
-        {/* List / Map Toggle */}
-        <div className="inline-flex self-start rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
-          <button
-            type="button"
-            onClick={() => setViewMode("list")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-              viewMode === "list"
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            <List className="h-4 w-4" />
-            List View ({filteredNgos.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("map")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-              viewMode === "map"
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            <MapIcon className="h-4 w-4" />
-            Map View (OSM)
-          </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Filters Bar */}
       <Card>
