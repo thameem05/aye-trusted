@@ -213,12 +213,12 @@ export default function DonateFoodPage() {
               </div>
             </div>
 
-            {/* Email (SMTP) OTP Handover Preview */}
+            {/* Email OTP Handover Preview */}
             <div className="rounded-xl border border-amber-200 bg-white p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
                   <MailCheck className="h-4 w-4 text-emerald-700" />
-                  Email (SMTP) OTP Handover Verification
+                  Email OTP Handover Verification
                 </div>
                 <Badge
                   variant={
@@ -231,7 +231,7 @@ export default function DonateFoodPage() {
                 </Badge>
               </div>
               <p className="text-xs text-slate-600">
-                Verification uses <strong>Email (SMTP) OTP</strong> only (no SMS OTP).
+                Verification uses <strong>Email OTP</strong> only (no SMS OTP).
                 When the NGO volunteer arrives, verify with your 6-digit Email OTP:
               </p>
               {activeReceipt.emailOtpStatus !== "Verified via Email OTP" && (
@@ -286,9 +286,9 @@ export default function DonateFoodPage() {
             <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950">
               <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
               <div>
-                <p className="font-bold">Email (SMTP) OTP — No SMS OTP</p>
+                <p className="font-bold">Email OTP — No SMS OTP</p>
                 <p className="mt-0.5 leading-relaxed text-amber-900/90">
-                  Handover confirmation uses Email (SMTP) OTP so collections remain
+                  Handover confirmation uses Email OTP so collections remain
                   auditable without SMS OTP fees or carrier delays.
                 </p>
               </div>
@@ -552,7 +552,7 @@ export default function DonateFoodPage() {
                 <span>
                   <strong>Food-Safety Declaration:</strong> I confirm this food is
                   unserved, hygienically stored, free from spoilage or plate leftovers,
-                  and ready for Email (SMTP) OTP verified handover.
+                  and ready for Email OTP verified handover.
                 </span>
               </label>
 

@@ -740,7 +740,7 @@ export function MahalDashboard() {
         <div className="space-y-4">
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950">
             <strong>Email-Only OTP Security Rule:</strong> The Manager initiates sending
-            the single-use Email (SMTP) OTP to the assigned Volunteer Leader&apos;s
+            the single-use Email OTP to the assigned Volunteer Leader&apos;s
             registered email address. The OTP is <strong>never displayed</strong> on the
             Manager screen—the Volunteer Leader checks their email (visible in the NGO
             Workspace) and shares the code upon arrival.

@@ -1099,7 +1099,7 @@ export function NgoDashboard() {
                     <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 text-xs text-amber-950">
                       <MailCheck className="mb-1 h-4 w-4 text-amber-700" />
                       <p>
-                        The Mahal Manager generates and sends the Email (SMTP) OTP to
+                        The Mahal Manager generates and sends the Email OTP to
                         the Volunteer Head&apos;s registered email. The volunteer
                         presents this OTP at pickup. Verification is recorded on the
                         Manager&apos;s screen.

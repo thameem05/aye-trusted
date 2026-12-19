@@ -100,7 +100,7 @@ export default function OurImpactPage() {
               <span className="text-sm font-medium text-slate-500">meals</span>
             </p>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Verified by the receiving NGO after collection and Email (SMTP) OTP
+              Verified by the receiving NGO after collection and Email OTP
               handover closure, excluding any portions found unsuitable upon inspection.
             </p>
           </div>

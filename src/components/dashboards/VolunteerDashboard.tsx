@@ -357,11 +357,11 @@ export function VolunteerDashboard() {
                         </Badge>
                       </div>
 
-                      {/* Leader Email (SMTP) OTP Inbox */}
+                      {/* Leader Email OTP Inbox */}
                       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs">
                         <div className="flex items-center gap-2 font-bold text-amber-950">
                           <MailCheck className="h-4 w-4 text-amber-700" />
-                          Volunteer Leader Email (SMTP) OTP Inbox
+                          Volunteer Leader Email OTP Inbox
                         </div>
                         {alloc.otpInitiated && alloc.otpPlainForLeaderInbox ? (
                           <p className="mt-1 text-amber-900">

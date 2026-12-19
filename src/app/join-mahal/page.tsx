@@ -63,14 +63,6 @@ const REQUIRED_DOC_ITEMS = [
   },
 ] as const;
 
-const ADDITIONAL_DOC_ITEMS = [
-  { key: "fireNoc", label: "Fire Safety NOC" },
-  { key: "stability", label: "Building Stability Certificate" },
-  { key: "sanitary", label: "Sanitary Certificate" },
-  { key: "tradeLicence", label: "Trade Licence" },
-  { key: "leaseProof", label: "Ownership / Lease Proof" },
-] as const;
-
 export default function JoinMahalPage() {
   const { submitMahalRegistration } = useAuth();
 
@@ -198,13 +190,6 @@ export default function JoinMahalPage() {
           `${agreementId}-Digitally-Signed.png`,
         required: true,
       },
-      ...ADDITIONAL_DOC_ITEMS.filter(
-        (item) => (docFiles[item.key]?.length ?? 0) > 0
-      ).map((item) => ({
-        label: item.label,
-        fileName: docFiles[item.key]?.[0] ?? "",
-        required: false,
-      })),
     ];
 
     submitMahalRegistration(
@@ -547,7 +532,7 @@ export default function JoinMahalPage() {
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-slate-700">
-                        Email Address (SMTP OTP) *
+                        Email Address (OTP) *
                       </label>
                       <Input
                         type="email"
@@ -648,22 +633,6 @@ export default function JoinMahalPage() {
                     fileNames={signedAgreementUpload}
                     onFilesChange={setSignedAgreementUpload}
                   />
-
-                  <p className="pt-2 text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                    Additional / Optional Uploads
-                  </p>
-                  {ADDITIONAL_DOC_ITEMS.map((item) => (
-                    <DocumentUploadField
-                      key={item.key}
-                      id={`mahal-add-${item.key}`}
-                      label={item.label}
-                      requirement="Optional"
-                      fileNames={docFiles[item.key] ?? []}
-                      onFilesChange={(files) =>
-                        setDocFiles((prev) => ({ ...prev, [item.key]: files }))
-                      }
-                    />
-                  ))}
                 </CardContent>
               </Card>
 

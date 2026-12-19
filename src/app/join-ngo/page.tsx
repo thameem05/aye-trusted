@@ -82,14 +82,6 @@ const NGO_REQUIRED_DOCS = [
   },
 ] as const;
 
-const NGO_OPTIONAL_DOCS = [
-  { key: "darpan", label: "NGO Darpan Certificate" },
-  { key: "sec12a", label: "12A / 12AB Certificate" },
-  { key: "sec80g", label: "80G Certificate" },
-  { key: "fcra", label: "FCRA Certificate" },
-  { key: "csr1", label: "CSR-1 Certificate" },
-] as const;
-
 export default function JoinNgoPage() {
   const { submitNgoRegistration } = useAuth();
 
@@ -236,13 +228,6 @@ export default function JoinNgoPage() {
           `${agreementId}-Digitally-Signed.png`,
         required: true,
       },
-      ...NGO_OPTIONAL_DOCS.filter(
-        (item) => (docFiles[item.key]?.length ?? 0) > 0
-      ).map((item) => ({
-        label: item.label,
-        fileName: docFiles[item.key]?.[0] ?? "",
-        required: false,
-      })),
     ];
 
     submitNgoRegistration(
@@ -318,7 +303,7 @@ export default function JoinNgoPage() {
         badge="NGO Registration Form"
         secondaryBadge="PaddleOCR + Admin Verification"
         title="Register Your NGO / Charitable Trust"
-        subtitle="Complete Organization details, Authorized Representative details, required & optional certificates, and digitally sign the NGO Agreement. PaddleOCR assists comparison; Admin makes the final decision."
+        subtitle="Complete Organization details, Authorized Representative details, required certificates, and digitally sign the NGO Agreement. PaddleOCR assists comparison; Admin makes the final decision."
       />
 
       {submittedId ? (
@@ -508,7 +493,7 @@ export default function JoinNgoPage() {
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-slate-700">
-                        Official Email (SMTP OTP) *
+                        Official Email (OTP) *
                       </label>
                       <Input
                         type="email"
@@ -713,22 +698,6 @@ export default function JoinNgoPage() {
                     fileNames={signedAgreementUpload}
                     onFilesChange={setSignedAgreementUpload}
                   />
-
-                  <p className="pt-2 text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                    Optional Uploads
-                  </p>
-                  {NGO_OPTIONAL_DOCS.map((item) => (
-                    <DocumentUploadField
-                      key={item.key}
-                      id={`ngo-opt-${item.key}`}
-                      label={item.label}
-                      requirement="Optional"
-                      fileNames={docFiles[item.key] ?? []}
-                      onFilesChange={(files) =>
-                        setDocFiles((prev) => ({ ...prev, [item.key]: files }))
-                      }
-                    />
-                  ))}
                 </CardContent>
               </Card>
 

@@ -679,12 +679,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     persist(STORAGE_KEYS.mahalEvents, next);
     appendAudit(
       session?.name ?? "Mahal Manager",
-      "Initiated Email (SMTP) OTP to Assigned Volunteer Leader",
+      "Initiated Email OTP to Assigned Volunteer Leader",
       allocationId
     );
     pushNotification({
       eventTitle: "Pickup Email OTP Sent",
-      message: `Single-use SMTP OTP dispatched to ${leaderEmail}. Leader provides code at pickup.`,
+      message: `Single-use Email OTP dispatched to ${leaderEmail}. Leader provides code at pickup.`,
       senderRole: "Mahal Manager",
       recipientRole: "volunteer",
       relatedEventId: allocationId,

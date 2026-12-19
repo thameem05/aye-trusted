@@ -51,7 +51,7 @@ const PUBLIC_PORTAL_CARDS: {
     highlights: [
       "Sign Manager Platform Agreement PDF digitally",
       "Collect Client Digital Signature for Event Donate (creates Event ID)",
-      "Send 30-min pre-food alert & verify Email (SMTP) OTP handover",
+      "Send 30-min pre-food alert & verify Email OTP handover",
     ],
     icon: Building2,
     accent: "border-emerald-300 bg-gradient-to-b from-emerald-50/90 to-white",
@@ -79,7 +79,7 @@ const PUBLIC_PORTAL_CARDS: {
     highlights: [
       "Direct donation form for household & family function surplus",
       "Generates an Individual Donation Report ID (no Client Signature)",
-      "Pin locality on OpenStreetMap & confirm via Email (SMTP) OTP",
+      "Pin locality on OpenStreetMap & confirm via Email OTP",
     ],
     icon: Home,
     accent: "border-amber-300 bg-gradient-to-b from-amber-50/85 to-white",
@@ -109,7 +109,7 @@ const BENEFITS_OF_DONATIONS = [
   {
     title: "Transparency & Traceability",
     description:
-      "Separate Manager, NGO, and Client digital agreements paired with Email (SMTP) OTP handover acknowledgements ensure full accountability.",
+      "Separate Manager, NGO, and Client digital agreements paired with Email OTP handover acknowledgements ensure full accountability.",
     icon: ShieldCheck,
   },
   {
@@ -159,7 +159,7 @@ const SIX_STEPS = [
     step: "05",
     title: "Verified Handover via Email OTP",
     description:
-      "Physical handover is verified using an Email (SMTP) OTP acknowledgement — no SMS OTP or QR.",
+      "Physical handover is verified using an Email OTP acknowledgement — no SMS OTP or QR.",
     icon: MailCheck,
   },
   {
@@ -185,7 +185,7 @@ const JOIN_ROLES = [
     title: "NGO / Trust",
     badge: "Verified Charities",
     description:
-      "Receive district surplus alerts, manage your own volunteers, and verify pickups via Email (SMTP) OTP.",
+      "Receive district surplus alerts, manage your own volunteers, and verify pickups via Email OTP.",
     href: "/join-ngo",
     cta: "Join as NGO",
     icon: HeartHandshake,
@@ -259,7 +259,7 @@ export default function HomePage() {
               <p className="max-w-2xl text-base leading-relaxed text-emerald-50/95 sm:text-lg">
                 AYE TRUSTED connects Marriage Halls (Mahals), verified NGOs, and
                 individual/family donors across Tamil Nadu—turning hygienic surplus
-                meals into dignified nourishment verified through Email (SMTP) OTP.
+                meals into dignified nourishment verified through Email OTP.
               </p>
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
@@ -295,7 +295,7 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-amber-300" />
-                  Email (SMTP) OTP Handover
+                  Email OTP Handover
                 </span>
               </div>
             </div>
@@ -599,7 +599,7 @@ export default function HomePage() {
             </h2>
             <p className="text-sm text-emerald-100/90">
               From event registration or family food reporting to NGO dispatch and
-              Email (SMTP) OTP handover confirmation.
+              Email OTP handover confirmation.
             </p>
           </div>
 

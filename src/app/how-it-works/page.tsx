@@ -22,9 +22,9 @@ export default function HowItWorksPage() {
       <PageHeroBanner
         imageSrc="/images/mandapam-dining-bg.jpg"
         badge="Operational Architecture"
-        secondaryBadge="Email (SMTP) OTP"
+        secondaryBadge="Email OTP Verification"
         title="How AYE TRUSTED Works — Dual Workflow & Safe Handover"
-        subtitle="Designed specifically for Tamil Nadu's wedding halls (Mahals), event caterers, and family celebrations—respecting client privacy while ensuring every rescued meal is verified via Email (SMTP) OTP."
+        subtitle="Designed specifically for Tamil Nadu's wedding halls (Mahals), event caterers, and family celebrations—respecting client privacy while ensuring every rescued meal is verified via Email OTP."
       />
 
       {/* Dual Workflow Comparison */}
@@ -150,10 +150,10 @@ export default function HowItWorksPage() {
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <MailCheck className="h-5 w-5 text-emerald-700" />
             <h3 className="mt-2 font-bold text-slate-900">
-              Email (SMTP) OTP Only
+              Email OTP Only
             </h3>
             <p className="mt-1 text-slate-600">
-              All handover confirmations use Email (SMTP) OTP to keep verification
+              All handover confirmations use Email OTP to keep verification
               accessible, auditable, and free from SMS OTP gatekeeping.
             </p>
           </div>

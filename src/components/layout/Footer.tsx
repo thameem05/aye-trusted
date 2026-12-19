@@ -77,7 +77,7 @@ export function Footer() {
               <li id="food-safety">
                 <span className="font-semibold text-slate-200">Food-Safety Guidance:</span>{" "}
                 Accepts only unserved, freshly prepared food stored in clean covered
-                vessels. Handovers are confirmed via Email (SMTP) OTP.
+                vessels. Handovers are confirmed via Email OTP.
               </li>
               <li>
                 <Link href="/agreement" className="text-emerald-300 hover:underline">
@@ -122,7 +122,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>© 2026 AYE TRUSTED — Surplus Food Rescue Network, Tamil Nadu.</p>
-          <p>Timezone Standard: Asia/Kolkata (IST) • Email (SMTP) OTP Verification</p>
+          <p>Timezone Standard: Asia/Kolkata (IST) • Email OTP Verification</p>
         </div>
       </div>
     </footer>

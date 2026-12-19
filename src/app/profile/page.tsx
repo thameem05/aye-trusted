@@ -95,7 +95,7 @@ export default function ProfilePage() {
             </div>
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-700">
-                Email Address (SMTP OTP Channel)
+                Email Address (OTP Channel)
               </label>
               <Input
                 type="email"

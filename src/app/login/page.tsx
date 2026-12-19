@@ -143,7 +143,7 @@ function LoginFormContent() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Badge variant="emerald">Step 2 • Authentication</Badge>
                 <span className="text-xs font-medium text-slate-500">
-                  Email (SMTP) OTP &amp; Session Management
+                  Email OTP &amp; Session Management
                 </span>
               </div>
 
@@ -221,7 +221,7 @@ function LoginFormContent() {
                   ) : !resetOtpSent ? (
                     <div className="space-y-3">
                       <p className="text-xs text-slate-600">
-                        Enter your registered email to receive an Email (SMTP) OTP reset
+                        Enter your registered email to receive an Email OTP reset
                         code.
                       </p>
                       <Input
