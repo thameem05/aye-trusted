@@ -269,8 +269,9 @@ export function AdminDashboard() {
                   <div>
                     <p className="text-base font-bold text-slate-900">{m.mahalName}</p>
                     <p className="text-xs text-slate-600">
-                      {m.id} • Manager: {m.managerName} • {m.town}, {m.district} •{" "}
-                      {m.capacitySeats} seats
+                      {m.id} • {m.designation ?? "Manager"}: {m.managerName}
+                      {m.ownerName ? ` • Owner: ${m.ownerName}` : ""} • {m.town},{" "}
+                      {m.district} • {m.capacitySeats} seats
                     </p>
                   </div>
                   <Badge
@@ -311,6 +312,23 @@ export function AdminDashboard() {
                       No field mismatches detected between uploaded document and form
                       details.
                     </p>
+                  )}
+                  {m.uploadedDocuments && m.uploadedDocuments.length > 0 && (
+                    <div className="border-t border-slate-100 pt-2">
+                      <p className="font-bold text-slate-700 mb-1">
+                        Submitted Documents ({m.uploadedDocuments.length}):
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {m.uploadedDocuments.map((d) => (
+                          <span
+                            key={d.label}
+                            className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-700"
+                          >
+                            {d.label}: <code className="font-mono">{d.fileName}</code>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   )}
                 </div>
 
@@ -399,6 +417,9 @@ export function AdminDashboard() {
                     <p className="text-base font-bold text-slate-900">{ngo.name}</p>
                     <p className="text-xs text-slate-600">
                       {ngo.id} • {ngo.registrationType} • {ngo.town}, {ngo.district}
+                      {ngo.representativeName
+                        ? ` • Rep: ${ngo.representativeName} (${ngo.representativeDesignation ?? "Representative"})`
+                        : ""}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -436,6 +457,23 @@ export function AdminDashboard() {
                   {ngo.ocr.mismatches.length > 0 && (
                     <div className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-amber-900">
                       <strong>Mismatches:</strong> {ngo.ocr.mismatches.join(" | ")}
+                    </div>
+                  )}
+                  {ngo.uploadedDocuments && ngo.uploadedDocuments.length > 0 && (
+                    <div className="border-t border-slate-100 pt-2">
+                      <p className="font-bold text-slate-700 mb-1">
+                        Submitted Documents ({ngo.uploadedDocuments.length}):
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {ngo.uploadedDocuments.map((d) => (
+                          <span
+                            key={d.label}
+                            className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-700"
+                          >
+                            {d.label}: <code className="font-mono">{d.fileName}</code>
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>

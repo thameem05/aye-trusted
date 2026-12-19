@@ -59,36 +59,59 @@ export interface OcrVerificationInfo {
   reviewedAtIST?: string;
 }
 
+export interface UploadedDocMeta {
+  label: string;
+  fileName: string;
+  required: boolean;
+}
+
 export interface ApprovedNgo {
   id: string;
   name: string;
   registrationType: string;
+  registrationNumber?: string;
+  registrationDate?: string;
   district: string;
   town: string;
+  pinCode?: string;
   serviceAreas: string[];
   capacityMealsPerDay: number;
+  transportFacilities?: string;
   activeVolunteers: number;
   approved: boolean;
   status: "Approved" | "Pending Verification" | "Correction Required" | "Suspended";
   publicListingConsent: boolean;
   ngoAgreementSigned: boolean;
   emailMask: string;
+  contactPhone?: string;
+  representativeName?: string;
+  representativeDesignation?: string;
+  representativeEmail?: string;
+  representativePhone?: string;
   responseWindow: string;
   lat: number;
   lng: number;
   description: string;
   trustScore: number;
   recognitions: string[];
+  uploadedDocuments?: UploadedDocMeta[];
   ocr: OcrVerificationInfo;
 }
 
 export interface MahalVenueApplication {
   id: string;
   mahalName: string;
+  registrationNumber?: string;
   managerName: string;
+  designation?: string;
+  ownerName?: string;
+  ownerEmail?: string;
+  ownerPhone?: string;
   district: string;
   town: string;
+  pinCode?: string;
   email: string;
+  phone?: string;
   capacitySeats: number;
   lat: number;
   lng: number;
@@ -96,6 +119,8 @@ export interface MahalVenueApplication {
   submittedAtIST: string;
   trustScore: number;
   recognitions: string[];
+  photoNames?: string[];
+  uploadedDocuments?: UploadedDocMeta[];
   ocr: OcrVerificationInfo;
 }
 

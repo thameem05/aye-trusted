@@ -157,6 +157,9 @@ interface AuthContextValue {
   // Individual / Home Donations
   addIndividualReport: (report: IndividualDonationReport) => void;
   verifyIndividualReportOtp: (reportId: string) => void;
+  // Full Registration Flows (/join-mahal & /join-ngo)
+  submitMahalRegistration: (app: MahalVenueApplication, agreementRecord?: SignedAgreementRecord) => void;
+  submitNgoRegistration: (ngo: ApprovedNgo, agreementRecord?: SignedAgreementRecord) => void;
 }
 
 const STORAGE_KEYS = {
@@ -1153,6 +1156,58 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     showToast("Email OTP Verified", `Individual report ${reportId} handover confirmed.`);
   };
 
+  const submitMahalRegistration = (
+    app: MahalVenueApplication,
+    agreementRecord?: SignedAgreementRecord
+  ) => {
+    const next = [app, ...mahalApplications];
+    setMahalApplications(next);
+    persist(STORAGE_KEYS.mahalApps, next);
+    if (agreementRecord) {
+      saveSignedAgreement(agreementRecord);
+    }
+    appendAudit(
+      app.managerName,
+      "Submitted Mahal Registration & Supporting Documents",
+      app.id
+    );
+    pushNotification({
+      eventTitle: "New Mahal Registration Submitted",
+      message: `${app.mahalName} (${app.district}) submitted ${app.uploadedDocuments?.length ?? 0} documents for Admin & OCR review.`,
+      senderRole: "Mahal Manager",
+      recipientRole: "admin",
+      relatedEventId: app.id,
+      targetPath: "/dashboard",
+      category: "registration",
+    });
+  };
+
+  const submitNgoRegistration = (
+    ngo: ApprovedNgo,
+    agreementRecord?: SignedAgreementRecord
+  ) => {
+    const next = [ngo, ...ngos];
+    setNgos(next);
+    persist(STORAGE_KEYS.ngos, next);
+    if (agreementRecord) {
+      saveSignedAgreement(agreementRecord);
+    }
+    appendAudit(
+      ngo.representativeName ?? ngo.name,
+      "Submitted NGO Registration & Certificates",
+      ngo.id
+    );
+    pushNotification({
+      eventTitle: "New NGO Registration Submitted",
+      message: `${ngo.name} (${ngo.district}) uploaded certificates & signed agreement for Admin review.`,
+      senderRole: "NGO",
+      recipientRole: "admin",
+      relatedEventId: ngo.id,
+      targetPath: "/dashboard",
+      category: "registration",
+    });
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -1207,6 +1262,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         submitIssueReport,
         addIndividualReport,
         verifyIndividualReportOtp,
+        submitMahalRegistration,
+        submitNgoRegistration,
       }}
     >
       {children}
