@@ -29,16 +29,38 @@ body {
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
   header,
   footer,
   .no-print {
     display: none !important;
   }
+
+  html,
   body {
     background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
   }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
   .print-only-card {
     box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #94a3b8 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    break-inside: auto;
+  }
+
+  .print-signature-block {
+    break-inside: avoid;
   }
 }

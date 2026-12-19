@@ -828,47 +828,96 @@ export const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
   },
 ];
 
-export const PLATFORM_TERMS_SECTIONS = [
-  {
-    title: "1. Scope of Manager Platform Agreement (Separate from Client Agreements)",
-    body: "This Platform Agreement binds the authorised Mahal / Marriage Hall Manager and the registered venue solely for platform access, operational hygiene coordination, and truthful surplus reporting on AYE TRUSTED. It does NOT constitute an event-specific client agreement. A Mahal Manager cannot sign, waive, or execute an agreement on behalf of any wedding or function client.",
-  },
-  {
-    title: "2. Dual Event Workflow & Client Digital Signature (Event Donate Only)",
-    body: "For each organised Mahal function, the hosting client receives an event-specific digital agreement. Only if the client signs digitally does the system create the donation event and generate an Event ID. If the client declines, no Event ID is created; any unexpected surplus may only be routed via the manual surplus-only report pathway with zero client attribution.",
-  },
-  {
-    title: "3. Pre-Event Readiness Alert & Surplus Declaration",
-    body: "For confirmed Event IDs, the Manager sends a pre-event readiness alert at least 30 minutes before expected food-service closing time (indicating surplus is not yet confirmed). Actual food items and quantities are declared after the event.",
-  },
-  {
-    title: "4. Email-Only (SMTP) OTP Handover Security",
-    body: "Physical handover is verified using a short-lived, single-use Email (SMTP) OTP sent to the assigned volunteer leader's email—not SMS OTP. The Manager initiates OTP sending and never sees the OTP before the volunteer leader provides it. Handover quantity and NGO acknowledgement are recorded separately.",
-  },
-  {
-    title: "5. Change Manager & Immutable Agreement History",
-    body: "When a Mahal changes its authorised Manager, the incoming Manager signs a new agreement PDF after verification. Previous signed PDFs are retained permanently as Superseded historical evidence and are never overwritten.",
-  },
-];
+export interface ParticipationAgreementTemplate {
+  heading: string;
+  intro: string;
+  clauses: string[];
+  acceptanceNote: string;
+}
 
-export const NGO_TERMS_SECTIONS = [
-  {
-    title: "1. NGO Platform Undertaking (Separate from Mahal Agreements)",
-    body: "This agreement binds the authorised NGO / Charitable Trust representative on AYE TRUSTED for responsible surplus-food collection, volunteer oversight, and transparent distribution.",
-  },
-  {
-    title: "2. NGO-Only Volunteer Ownership & Safety Checks",
-    body: "Volunteers are onboarded, identity-checked, polled, and assigned exclusively by the approved NGO. Volunteers must visually inspect food condition prior to collection and refuse food considered unsuitable.",
-  },
-  {
-    title: "3. Capability Declaration & Partial Allocation",
-    body: "When accepting a surplus collection request, the NGO must truthfully declare collectable quantity, volunteer headcount, transport, and expected arrival time. Multiple NGOs may receive partial allocations.",
-  },
-  {
-    title: "4. Email OTP Handover & Distribution Acknowledgment",
-    body: "Assigned volunteer heads receive a single-use Email (SMTP) OTP initiated by the Mahal Manager at pickup and submit separate handover & distribution destination acknowledgments.",
-  },
-];
+export const MAHAL_MANAGER_AGREEMENT_DOC: ParticipationAgreementTemplate = {
+  heading: "MARRIAGE HALL / MAHAL MANAGER AGREEMENT",
+  intro:
+    "As a participating marriage hall manager, I agree to the following responsibilities when using AYE TRUSTED:",
+  clauses: [
+    "Before event registration, I will inform the client/event organizer about AYE TRUSTED and explain the participation process.",
+    "I will clearly explain how the system works, including that any surplus food remaining after the event may be reported and offered to registered NGOs for collection, subject to the client’s consent.",
+    "I will provide accurate event details and keep the marriage hall’s registered address, map location and contact information up to date.",
+    "I will register the event and obtain the required client/event organizer consent before proceeding with surplus-food reporting.",
+    "I will send an advance notification to registered NGOs at least 30 minutes before the scheduled event closing time. This is a preliminary alert, not a confirmed collection request.",
+    "After the event, I will report only the actual surplus food and provide truthful details about food items, approximate quantity, preparation/completion time and known food-condition or storage concerns.",
+    "I will not knowingly report spoiled, contaminated or otherwise unsuitable food as suitable for redistribution, and I will disclose known safety concerns to the NGO.",
+    "I will cooperate with NGOs that accept the request and provide reasonable access and collection information.",
+    "If surplus food is collected in parts, I will record each handover separately. For example, if 100 units are available and one NGO collects 60, the remaining 40 will remain available for another NGO through a separate assignment and a new OTP verification.",
+    "I will initiate OTP verification for each assigned handover and verify the OTP before recording that portion as collected. The event will be marked closed only after the full reported quantity has been collected or any remaining quantity has otherwise been resolved and recorded in the system.",
+    "I will update the platform about delays, changes, cancellations or collection issues and will not knowingly submit false information.",
+    "I consent to relevant event, contact and collection information being processed and shared with authorized participants for coordination and recordkeeping.",
+  ],
+  acceptanceNote:
+    "By signing below, I confirm that I have read, understood and agree to the points above.",
+};
+
+export const NGO_ORGANIZATION_AGREEMENT_DOC: ParticipationAgreementTemplate = {
+  heading: "NGO / ORGANIZATION AGREEMENT",
+  intro:
+    "As a participating NGO or charitable organization, I agree to the following responsibilities when using AYE TRUSTED:",
+  clauses: [
+    "I will provide accurate organization details, registration information where applicable, operating address and map location, and keep them updated.",
+    "I will provide truthful information about our service area, collection availability, capacity and transportation arrangements.",
+    "Once food is collected by our volunteers or organization, our NGO is responsible for arranging its appropriate distribution to intended recipients.",
+    "I will remain available and actively communicate with the marriage hall manager and AYE TRUSTED during the event and collection process, including responding promptly to calls, messages and status updates.",
+    "Before accepting a request, I will check the event location, collection timing, food details and whether our organization can reasonably complete the collection.",
+    "I will accept only requests we can reasonably fulfil, state the quantity we can collect and promptly communicate any change, delay or inability to collect.",
+    "I will notify our volunteers about collection opportunities and collect their availability responses through the NGO. Volunteers must communicate their availability to the NGO.",
+    "I will evaluate volunteer availability and assign suitable volunteers. I will appoint a responsible volunteer leader and share the leader’s correct contact details and registered email with the platform and relevant hall manager.",
+    "I may add, remove, update or edit volunteer records under our organization, provided the volunteers have agreed to the applicable volunteer terms and their information is handled with proper authorization.",
+    "I am responsible for coordinating and managing volunteers assigned by our organization, giving them appropriate instructions and ensuring reasonable supervision and responsible conduct.",
+    "I will not misuse, divert, sell or otherwise improperly use food collected through AYE TRUSTED. Collected food must be handled and distributed for the intended charitable/community purpose.",
+    "I will arrange suitable transportation and clean, appropriate containers, and ensure collection, handling and distribution follow applicable food-safety and hygiene requirements.",
+    "Before accepting food, I will make reasonable checks of its apparent condition and relevant information. I will refuse food that is visibly spoiled, contaminated or otherwise unsuitable.",
+    "Our assigned volunteer leader will provide the OTP during the actual handover. We will not misuse OTPs or mark an incomplete collection as completed.",
+    "After collection and distribution, I will submit an accurate acknowledgement, including quantity collected where reasonably measurable, distribution/completion details and any partial or unsuccessful collection.",
+    "I will promptly report cancellations, incidents or collection problems and will not knowingly submit false availability, assignment, collection or acknowledgement information.",
+    "I will share volunteer and organization information only where authorized and use personal information only for legitimate AYE TRUSTED coordination and recordkeeping.",
+  ],
+  acceptanceNote:
+    "By signing below, I confirm that I have read, understood and agree to the points above.",
+};
+
+export const CLIENT_ORGANIZER_AGREEMENT_DOC: ParticipationAgreementTemplate = {
+  heading: "CLIENT / EVENT ORGANIZER AGREEMENT",
+  intro:
+    "As the client or event organizer, I agree to the following terms for the event registered through AYE TRUSTED:",
+  clauses: [
+    "I understand that AYE TRUSTED helps coordinate the reporting and collection of surplus food remaining after events through participating marriage halls and registered NGOs.",
+    "I voluntarily consent to the event being registered on AYE TRUSTED and understand that an Event ID may be generated for identification and tracking.",
+    "I authorize the relevant marriage hall manager to coordinate event-related surplus-food reporting in accordance with the information and consent I provide.",
+    "I understand that the manager may send advance notifications to NGOs before the event closes and report actual surplus food after the event.",
+    "If surplus food remains after the event, I have the right to refuse donation of that surplus food. I must communicate my decision to the marriage hall manager before the surplus food is reported on AYE TRUSTED.",
+    "I will provide accurate event-related information and will not knowingly provide false or misleading information about available surplus food.",
+    "I will disclose known food-safety concerns and, where available, relevant preparation information, ingredients and allergen information to the marriage hall manager.",
+    "I will not knowingly present spoiled, contaminated or otherwise unsuitable food as suitable for redistribution.",
+    "I understand that NGOs may accept or reject a collection request and may collect all or part of the reported surplus depending on their availability, volunteer capacity and transportation arrangements.",
+    "I consent to relevant event and contact information being recorded and shared with the participating marriage hall and assigned NGO as needed for coordination, collection and recordkeeping.",
+    "I understand that AYE TRUSTED is a coordination and documentation platform and participation does not replace applicable food-safety or other legal obligations.",
+  ],
+  acceptanceNote:
+    "By signing below, I confirm that I have read, understood and agree to the points above.",
+};
+
+export const PLATFORM_TERMS_SECTIONS = MAHAL_MANAGER_AGREEMENT_DOC.clauses.map(
+  (body, idx) => ({
+    title: `Clause ${idx + 1}`,
+    body,
+  })
+);
+
+export const NGO_TERMS_SECTIONS = NGO_ORGANIZATION_AGREEMENT_DOC.clauses.map(
+  (body, idx) => ({
+    title: `Clause ${idx + 1}`,
+    body,
+  })
+);
 
 export const INITIAL_NOTIFICATIONS: AppNotification[] = [
   {
@@ -945,21 +994,8 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
   },
 ];
 
-export const CLIENT_EVENT_TERMS_SECTIONS = [
-  {
-    title: "1. Voluntary Event-Specific Client Consent (Event Donate Only)",
-    body: "As the host/client of this planned Marriage Hall function, your decision is completely independent of the Mahal Manager's platform agreement. Only if you sign this digital agreement will AYE TRUSTED create a tracked Donation Event and issue an Event ID.",
-  },
-  {
-    title: "2. Right to Decline Without Impact on Your Function",
-    body: "If you choose to decline, no Donation Event or Event ID will be created and your personal details will not be enrolled in event tracking. Should unforeseen hygienic surplus occur later, the Hall Manager may still use the separate anonymous manual surplus-only route.",
-  },
-  {
-    title: "3. Food Safety & Unserved Surplus Policy",
-    body: "Only freshly prepared, unserved food kept in clean covered vessels may be donated to verified NGOs. No plate leftovers are ever collected.",
-  },
-  {
-    title: "4. Email (SMTP) OTP Verified Handover",
-    body: "Collection by an approved Tamil Nadu NGO is confirmed via Email (SMTP) OTP acknowledgement so every donated meal is transparently accounted for.",
-  },
-];
+export const CLIENT_EVENT_TERMS_SECTIONS =
+  CLIENT_ORGANIZER_AGREEMENT_DOC.clauses.map((body, idx) => ({
+    title: `Clause ${idx + 1}`,
+    body,
+  }));

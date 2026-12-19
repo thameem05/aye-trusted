@@ -5,15 +5,10 @@ import Link from "next/link";
 import {
   FileText,
   PenTool,
-  CheckCircle2,
-  Printer,
-  Download,
   ShieldAlert,
   History,
   ArrowRight,
   Lock,
-  Hash,
-  Clock,
   UserCog,
   Building2,
   HeartHandshake,
@@ -21,11 +16,14 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import {
   DEMO_USERS,
+  MAHAL_MANAGER_AGREEMENT_DOC,
+  NGO_ORGANIZATION_AGREEMENT_DOC,
   NGO_TERMS_SECTIONS,
   PLATFORM_TERMS_SECTIONS,
 } from "@/lib/mock-data";
 import { formatISTTimestamp, generateDocumentHash, cn } from "@/lib/utils";
 import { SignaturePadModal } from "@/components/agreements/SignaturePadModal";
+import { PrintableParticipationAgreement } from "@/components/agreements/PrintableParticipationAgreement";
 import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -111,6 +109,9 @@ export default function AgreementPage() {
     : clientNowIST;
 
   const termsList = isNgoScope ? NGO_TERMS_SECTIONS : PLATFORM_TERMS_SECTIONS;
+  const activeDoc = isNgoScope
+    ? NGO_ORGANIZATION_AGREEMENT_DOC
+    : MAHAL_MANAGER_AGREEMENT_DOC;
 
   const handleConfirmSignature = async (dataUrl: string) => {
     setSigningInProgress(true);
@@ -153,40 +154,6 @@ export default function AgreementPage() {
     setNewManagerEmail("");
     setTermsAccepted(false);
     setActiveTab("current");
-  };
-
-  const handleDownloadSignedReceipt = () => {
-    if (!activeSignedRecord) return;
-    const title = isNgoScope
-      ? "NGO Platform Digital Agreement"
-      : "Manager Platform Agreement";
-    const htmlContent = `<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>${activeSignedRecord.agreementId} - AYE TRUSTED</title>
-<style>body{font-family:system-ui,sans-serif;max-width:740px;margin:40px auto;padding:24px;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;}
-h1{color:#065f46;font-size:22px;} .meta{background:#f8fafc;padding:12px;border-radius:8px;font-size:13px;}
-.sig{margin-top:20px;border:1px solid #94a3b8;padding:12px;border-radius:8px;display:inline-block;}
-code{word-break:break-all;font-size:12px;}</style></head>
-<body>
-<h1>AYE TRUSTED — Signed ${title}</h1>
-<p><strong>Status:</strong> ${activeSignedRecord.status}</p>
-<div class="meta">
-<p><strong>Agreement ID:</strong> ${activeSignedRecord.agreementId} (${activeSignedRecord.version})</p>
-<p><strong>Authorised Signer:</strong> ${activeSignedRecord.signerName} (${activeSignedRecord.signerId})</p>
-<p><strong>Organisation:</strong> ${activeSignedRecord.organizationName} (${activeSignedRecord.organizationId})</p>
-<p><strong>Signed Timestamp (IST):</strong> ${activeSignedRecord.signedAtIST}</p>
-<p><strong>Document Integrity Hash:</strong><br><code>${activeSignedRecord.integrityHash}</code></p>
-</div>
-<div class="sig"><p style="font-size:12px;margin:0 0 8px;">Embedded Digital Signature:</p><img src="${activeSignedRecord.signatureDataUrl}" alt="Signature" style="max-height:110px;"/></div>
-</body></html>`;
-
-    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${activeSignedRecord.agreementId}-signed.html`;
-    link.click();
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -521,153 +488,39 @@ code{word-break:break-all;font-size:12px;}</style></head>
             </Card>
           </div>
 
-          {/* Step 2 & Step 4: Official Agreement PDF Preview */}
+          {/* Step 2 & Step 4: Full Printable Participation Agreement with Signature */}
           <div className="lg:col-span-7">
-            <Card className="print-only-card border-slate-300 bg-white shadow-md">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-slate-200 bg-slate-900 px-6 py-4 text-white">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-300">
-                    Official Document Preview (PDF Style)
-                  </p>
-                  <h2 className="text-lg font-extrabold tracking-tight">
-                    {isNgoScope
-                      ? "AYE TRUSTED — NGO PLATFORM AGREEMENT"
-                      : "AYE TRUSTED — MANAGER PLATFORM AGREEMENT"}
-                  </h2>
-                </div>
-                {isSigned ? (
-                  <Badge variant="solidEmerald" className="border-emerald-400 px-3 py-1 text-xs">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    Signed
-                  </Badge>
-                ) : (
-                  <Badge variant="amber" className="px-3 py-1 text-xs">
-                    Awaiting Signature
-                  </Badge>
-                )}
-              </div>
-
-              <CardContent className="space-y-6 p-6 sm:p-8">
-                <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:grid-cols-2">
-                  <div>
-                    <span className="text-slate-500">Agreement Version</span>
-                    <p className="font-mono font-bold text-slate-900">
-                      {activeSignedRecord?.version ?? CURRENT_AGREEMENT_VERSION}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Agreement Record ID</span>
-                    <p className="font-mono font-bold text-slate-900">
-                      {activeSignedRecord?.agreementId ??
-                        (isNgoScope ? "AGR-NGO-2026-DRAFT" : "AGR-MHL-2026-DRAFT")}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Authorised Signer &amp; ID</span>
-                    <p className="font-bold text-slate-900">
-                      {activeSignedRecord?.signerName ?? activeSignerName}{" "}
-                      <span className="font-mono font-normal text-slate-600">
-                        ({activeSignedRecord?.signerId ?? activeSignerId})
-                      </span>
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">
-                      {isNgoScope ? "NGO Name & ID" : "Mahal / Venue Name & ID"}
-                    </span>
-                    <p className="font-bold text-slate-900">
-                      {activeSignedRecord?.organizationName ?? activeOrgName}{" "}
-                      <span className="font-mono font-normal text-slate-600">
-                        ({activeSignedRecord?.organizationId ?? activeOrgId})
-                      </span>
-                    </p>
-                  </div>
-                  <div className="sm:col-span-2 flex items-center gap-1.5 border-t border-slate-200 pt-2 text-slate-600">
-                    <Clock className="h-3.5 w-3.5 text-emerald-700" />
-                    <span>
-                      <strong>Date / Time (Asia/Kolkata):</strong>{" "}
-                      {previewTimestampIST}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Designated Signature Box */}
-                <div className="rounded-xl border-2 border-slate-300 bg-slate-50/70 p-4">
-                  <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-600">
-                    <span>Designated Authorised Signature Area</span>
-                    <span className="font-mono text-[11px]">
-                      {isSigned ? "SIGNATURE STORAGE REF" : "UNEXECUTED"}
-                    </span>
-                  </div>
-
-                  {activeSignedRecord?.signatureDataUrl ? (
-                    <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-emerald-200 bg-white p-3 sm:flex-row sm:items-end">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={activeSignedRecord.signatureDataUrl}
-                        alt="Embedded digital signature"
-                        className="max-h-24 w-auto object-contain"
-                      />
-                      <div className="text-right text-[11px] text-slate-500">
-                        <p className="font-bold text-emerald-800">
-                          Digitally Executed
-                        </p>
-                        <p>{activeSignedRecord.signedAtIST}</p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex h-24 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white text-xs text-slate-400">
-                      Click &ldquo;Sign Document&rdquo; after accepting Terms to embed
-                      signature here
-                    </div>
-                  )}
-                </div>
-
-                {activeSignedRecord && (
-                  <div className="space-y-4">
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs">
-                      <div className="flex items-center gap-1.5 font-bold text-emerald-900">
-                        <Hash className="h-3.5 w-3.5" />
-                        Document-Integrity Hash (SHA-256)
-                      </div>
-                      <p className="mt-1 font-mono text-[11px] text-emerald-800 break-all">
-                        {activeSignedRecord.integrityHash}
-                      </p>
-                    </div>
-
-                    <div className="no-print flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-                      <div className="flex flex-wrap gap-2">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => window.print()}
-                        >
-                          <Printer className="h-4 w-4" />
-                          Print / Save PDF
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          size="sm"
-                          onClick={handleDownloadSignedReceipt}
-                        >
-                          <Download className="h-4 w-4" />
-                          Download Signed Copy
-                        </Button>
-                      </div>
-
-                      <Link href="/dashboard">
-                        <Button size="sm">
-                          Go to Workspace Dashboard
-                          <ArrowRight className="h-4 w-4" />
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+            <PrintableParticipationAgreement
+              doc={activeDoc}
+              agreementId={
+                activeSignedRecord?.agreementId ??
+                (isNgoScope ? "AGR-NGO-2026-DRAFT" : "AGR-MHL-2026-DRAFT")
+              }
+              version={activeSignedRecord?.version ?? CURRENT_AGREEMENT_VERSION}
+              signerLabel={isNgoScope ? "Authorised NGO Representative" : "Mahal Manager"}
+              signerName={activeSignedRecord?.signerName ?? activeSignerName}
+              signerId={activeSignedRecord?.signerId ?? activeSignerId}
+              orgLabel={isNgoScope ? "NGO / Charitable Trust" : "Marriage Hall / Mahal"}
+              orgName={activeSignedRecord?.organizationName ?? activeOrgName}
+              orgId={activeSignedRecord?.organizationId ?? activeOrgId}
+              extraMeta={[
+                { label: "Timezone", value: "Asia/Kolkata (IST)" },
+              ]}
+              isSigned={isSigned}
+              signedAtIST={isSigned ? activeSignedRecord?.signedAtIST : previewTimestampIST}
+              signatureDataUrl={activeSignedRecord?.signatureDataUrl}
+              integrityHash={activeSignedRecord?.integrityHash}
+              rightActionSlot={
+                isSigned ? (
+                  <Link href="/dashboard">
+                    <Button size="sm">
+                      Go to Workspace Dashboard
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                ) : null
+              }
+            />
           </div>
         </div>
       )}

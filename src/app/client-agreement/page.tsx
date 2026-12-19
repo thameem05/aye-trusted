@@ -5,22 +5,21 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   PenTool,
-  CheckCircle2,
   XCircle,
   ShieldAlert,
   ArrowRight,
   FileText,
   Lock,
-  Clock,
-  Hash,
-  Download,
-  Printer,
   AlertCircle,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import { CLIENT_EVENT_TERMS_SECTIONS } from "@/lib/mock-data";
+import {
+  CLIENT_EVENT_TERMS_SECTIONS,
+  CLIENT_ORGANIZER_AGREEMENT_DOC,
+} from "@/lib/mock-data";
 import { formatISTTimestamp, generateDocumentHash, cn } from "@/lib/utils";
 import { SignaturePadModal } from "@/components/agreements/SignaturePadModal";
+import { PrintableParticipationAgreement } from "@/components/agreements/PrintableParticipationAgreement";
 import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -85,67 +84,35 @@ function ClientAgreementContent() {
     setDeclineConfirm(false);
   };
 
-  const handleDownload = () => {
-    if (!signedRecord || !targetEvent) return;
-    const html = `<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Client Event Agreement — ${signedRecord.id}</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:24px;border:1px solid #cbd5e1;border-radius:12px;color:#0f172a;}
-h1{color:#065f46;font-size:20px;} .meta{background:#f8fafc;padding:12px;border-radius:8px;font-size:13px;}
-.sig{margin-top:16px;border:1px solid #94a3b8;padding:12px;border-radius:8px;display:inline-block;}
-code{word-break:break-all;font-size:12px;}</style></head>
-<body>
-<h1>AYE TRUSTED — Client Event Digital Agreement</h1>
-<p><strong>Agreement ID:</strong> ${signedRecord.id}</p>
-<div class="meta">
-<p><strong>Event Reference:</strong> ${targetEvent?.id}</p>
-<p><strong>Client Name:</strong> ${targetEvent?.clientName}</p>
-<p><strong>Mahal:</strong> ${targetEvent?.mahalName}</p>
-<p><strong>Event Title:</strong> ${targetEvent?.eventTitle}</p>
-<p><strong>Signed (IST):</strong> ${signedRecord.signedAt}</p>
-<p><strong>Integrity Hash:</strong><br><code>${signedRecord.hash}</code></p>
-</div>
-<div class="sig"><p style="font-size:12px;margin:0 0 8px;">Client Digital Signature:</p><img src="${signedRecord.dataUrl}" alt="Client Signature" style="max-height:110px;"/></div>
-</body></html>`;
-    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${signedRecord.id}-client-signed.html`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   // ── Already Signed ──
   if (targetEvent?.clientAgreementStatus === "signed_event_created" && !signedRecord) {
     return (
-      <div className="mx-auto max-w-2xl space-y-6 px-4 py-10 sm:px-6">
-        <Card className="border-emerald-300 bg-emerald-50/40">
-          <CardContent className="p-6 space-y-4 text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-700" />
-            <h1 className="text-2xl font-extrabold text-slate-900">
-              Agreement Already Signed
-            </h1>
-            <p className="text-sm text-slate-600">
-              The client for{" "}
-              <strong>{targetEvent.eventTitle}</strong> has already signed the
-              Event Registration Undertaking. Event ID:{" "}
-              <code className="font-mono font-bold text-emerald-800">
-                {targetEvent.eventId}
-              </code>
-            </p>
-            <p className="text-xs text-slate-500">
-              Signed on:{" "}
-              {targetEvent.clientSignedAtIST}
-            </p>
+      <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6">
+        <PrintableParticipationAgreement
+          doc={CLIENT_ORGANIZER_AGREEMENT_DOC}
+          agreementId={targetEvent.eventId ?? targetEvent.id}
+          version="v2.4-TN-2026"
+          signerLabel="Client / Event Organizer"
+          signerName={targetEvent.clientName}
+          orgLabel="Marriage Hall / Venue"
+          orgName={`${targetEvent.mahalName} (${targetEvent.district})`}
+          extraMeta={[
+            { label: "Event Title", value: `${targetEvent.eventTitle} (${targetEvent.eventType})` },
+            { label: "Event ID", value: targetEvent.eventId ?? "Generated" },
+          ]}
+          isSigned
+          signedAtIST={targetEvent.clientSignedAtIST}
+          signatureDataUrl={targetEvent.clientSignatureDataUrl}
+          integrityHash={targetEvent.clientIntegrityHash}
+          rightActionSlot={
             <Link href="/dashboard">
-              <Button>
+              <Button size="sm">
                 Return to Workspace
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-          </CardContent>
-        </Card>
+          }
+        />
       </div>
     );
   }
@@ -180,88 +147,35 @@ code{word-break:break-all;font-size:12px;}</style></head>
     );
   }
 
-  // ── Success Screen after signing ──
+  // ── Success Screen after signing (Full Printable Participation Agreement + Signature) ──
   if (signedRecord && targetEvent) {
     return (
-      <div className="mx-auto max-w-3xl space-y-6 px-4 py-10 sm:px-6">
-        <Card className="border-emerald-300 shadow-md">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-slate-200 bg-emerald-900 px-6 py-4 text-white">
-            <h2 className="text-lg font-extrabold">
-              AYE TRUSTED — Client Event Agreement Signed
-            </h2>
-            <Badge variant="solidEmerald">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              Signed
-            </Badge>
-          </div>
-          <CardContent className="space-y-5 p-6">
-            <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:grid-cols-2">
-              <div>
-                <span className="text-slate-500">Agreement ID</span>
-                <p className="font-mono font-bold text-slate-900">{signedRecord.id}</p>
-              </div>
-              <div>
-                <span className="text-slate-500">Event Reference</span>
-                <p className="font-mono font-bold text-slate-900">{targetEvent.id}</p>
-              </div>
-              <div>
-                <span className="text-slate-500">Client Name</span>
-                <p className="font-bold text-slate-900">{targetEvent.clientName}</p>
-              </div>
-              <div>
-                <span className="text-slate-500">Generated Event ID</span>
-                <p className="font-mono font-bold text-emerald-800">
-                  {targetEvent.eventId ?? "Generating…"}
-                </p>
-              </div>
-              <div className="sm:col-span-2 flex items-center gap-1.5 border-t border-slate-200 pt-2 text-slate-600">
-                <Clock className="h-3.5 w-3.5 text-emerald-700" />
-                <span>
-                  <strong>Signed (IST):</strong> {signedRecord.signedAt}
-                </span>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs">
-              <div className="flex items-center gap-1.5 font-bold text-emerald-900">
-                <Hash className="h-3.5 w-3.5" />
-                Document-Integrity Hash (SHA-256)
-              </div>
-              <p className="mt-1 font-mono text-[11px] text-emerald-800 break-all">
-                {signedRecord.hash}
-              </p>
-            </div>
-
-            <div className="rounded-xl border-2 border-slate-300 bg-slate-50 p-4">
-              <p className="mb-2 text-xs font-bold text-slate-600">
-                Embedded Client Signature
-              </p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={signedRecord.dataUrl}
-                alt="Client digital signature"
-                className="max-h-24 w-auto object-contain"
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Button variant="outline" size="sm" onClick={() => window.print()}>
-                <Printer className="h-4 w-4" />
-                Print
+      <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6">
+        <PrintableParticipationAgreement
+          doc={CLIENT_ORGANIZER_AGREEMENT_DOC}
+          agreementId={signedRecord.id}
+          version="v2.4-TN-2026"
+          signerLabel="Client / Event Organizer"
+          signerName={targetEvent.clientName}
+          orgLabel="Marriage Hall / Venue"
+          orgName={`${targetEvent.mahalName} (${targetEvent.district})`}
+          extraMeta={[
+            { label: "Event Title", value: `${targetEvent.eventTitle} (${targetEvent.eventType})` },
+            { label: "Generated Event ID", value: targetEvent.eventId ?? "Generated" },
+          ]}
+          isSigned
+          signedAtIST={signedRecord.signedAt}
+          signatureDataUrl={signedRecord.dataUrl}
+          integrityHash={signedRecord.hash}
+          rightActionSlot={
+            <Link href="/dashboard">
+              <Button size="sm">
+                Go to Mahal Workspace
+                <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button variant="secondary" size="sm" onClick={handleDownload}>
-                <Download className="h-4 w-4" />
-                Download Signed Copy
-              </Button>
-              <Link href="/dashboard">
-                <Button size="sm">
-                  Go to Mahal Workspace
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
+            </Link>
+          }
+        />
       </div>
     );
   }
@@ -269,16 +183,18 @@ code{word-break:break-all;font-size:12px;}</style></head>
   // ── Main Signing Flow ──
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
-      <PageHeroBanner
-        imageSrc="/images/mandapam-dining-bg.jpg"
-        badge="Client Event Agreement"
-        secondaryBadge="Voluntary Consent Only"
-        title="Event Registration Undertaking"
-        subtitle="As the event host / client, you independently decide whether to allow surplus food coordination for your function. The Mahal Manager's platform agreement is separate — they cannot sign on your behalf."
-      />
+      <div className="no-print">
+        <PageHeroBanner
+          imageSrc="/images/mandapam-dining-bg.jpg"
+          badge="Client Event Agreement"
+          secondaryBadge="Voluntary Consent Only"
+          title="Event Registration Undertaking"
+          subtitle="As the event host / client, you independently decide whether to allow surplus food coordination for your function. The Mahal Manager's platform agreement is separate — they cannot sign on your behalf."
+        />
+      </div>
 
       {/* Legal separation notice */}
-      <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5">
+      <div className="no-print flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5">
         <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
         <div className="space-y-1 text-sm text-amber-950">
           <p className="font-bold">Your Right to Decide — No Pressure</p>
@@ -312,7 +228,7 @@ code{word-break:break-all;font-size:12px;}</style></head>
       {targetEvent && (
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: Terms */}
-          <div className="space-y-6 lg:col-span-5">
+          <div className="no-print space-y-6 lg:col-span-5">
             {/* Event Summary */}
             <Card className="border-emerald-200">
               <CardHeader>
@@ -431,121 +347,66 @@ code{word-break:break-all;font-size:12px;}</style></head>
             </Card>
           </div>
 
-          {/* Right: Agreement Preview & Decline */}
+          {/* Right: Full Printable Client Agreement Preview & Decline */}
           <div className="space-y-6 lg:col-span-7">
-            <Card className="border-slate-300 shadow-md">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-slate-200 bg-slate-900 px-6 py-4 text-white">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-300">
-                    Official Document Preview
-                  </p>
-                  <h2 className="text-lg font-extrabold">
-                    AYE TRUSTED — CLIENT EVENT AGREEMENT
-                  </h2>
-                </div>
-                <Badge variant="amber" className="px-3 py-1">
-                  Awaiting Client Signature
-                </Badge>
-              </div>
-              <CardContent className="space-y-5 p-6">
-                <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:grid-cols-2">
-                  <div>
-                    <span className="text-slate-500">Document Type</span>
-                    <p className="font-bold text-slate-900">
-                      Event Registration Undertaking
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Booking Reference</span>
-                    <p className="font-mono font-bold text-slate-900">
-                      {targetEvent.id}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Client / Host</span>
-                    <p className="font-bold text-slate-900">{targetEvent.clientName}</p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Venue</span>
-                    <p className="font-bold text-slate-900">
-                      {targetEvent.mahalName}, {targetEvent.district}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Function</span>
-                    <p className="font-semibold text-slate-900">
-                      {targetEvent.eventTitle} ({targetEvent.eventType})
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Event Date &amp; Timing</span>
-                    <p className="font-semibold text-slate-900">
-                      {targetEvent.eventDate} • {targetEvent.startTime} –{" "}
-                      {targetEvent.expectedClosingTime}
-                    </p>
-                  </div>
-                  <div className="sm:col-span-2 flex items-center gap-1.5 border-t border-slate-200 pt-2 text-slate-600">
-                    <Clock className="h-3.5 w-3.5 text-emerald-700" />
-                    <span>
-                      <strong>Timestamp (IST):</strong> {nowIST}
-                    </span>
-                  </div>
-                </div>
+            <PrintableParticipationAgreement
+              doc={CLIENT_ORGANIZER_AGREEMENT_DOC}
+              agreementId={targetEvent.id}
+              version="v2.4-TN-2026"
+              signerLabel="Client / Event Organizer"
+              signerName={targetEvent.clientName}
+              orgLabel="Marriage Hall / Venue"
+              orgName={`${targetEvent.mahalName} (${targetEvent.district})`}
+              extraMeta={[
+                { label: "Event", value: `${targetEvent.eventTitle} (${targetEvent.eventType})` },
+                { label: "Date & Timing", value: `${targetEvent.eventDate} • ${targetEvent.startTime} – ${targetEvent.expectedClosingTime}` },
+              ]}
+              isSigned={false}
+              signedAtIST={nowIST}
+            />
 
-                {/* Signature box */}
-                <div className="rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4">
-                  <p className="mb-2 text-xs font-bold text-slate-600">
-                    Designated Client Signature Area
-                  </p>
-                  <div className="flex h-20 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white text-xs text-slate-400">
-                    Click &ldquo;Sign &amp; Create Event ID&rdquo; above to embed
-                    your signature here
-                  </div>
-                </div>
-
-                {/* Decline option */}
-                <div className="space-y-3 border-t border-slate-200 pt-4">
-                  <p className="text-xs font-semibold text-slate-700">
-                    Prefer not to participate in the food-donation programme?
-                  </p>
-                  {!declineConfirm ? (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => setDeclineConfirm(true)}
-                    >
-                      <XCircle className="h-4 w-4 text-rose-600" />
-                      Decline Agreement (No Event ID)
-                    </Button>
-                  ) : (
-                    <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 space-y-3">
-                      <p className="text-xs font-bold text-rose-900">
-                        Confirm Decline — No Event ID Will Be Created
-                      </p>
-                      <p className="text-xs text-rose-800">
-                        Your function proceeds normally. The Mahal Manager may still use
-                        the anonymous Manual Surplus-Only route if unexpected surplus
-                        remains — without any reference to your name or event.
-                      </p>
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          variant="destructive"
-                          onClick={handleDecline}
-                        >
-                          Confirm Decline
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setDeclineConfirm(false)}
-                        >
-                          Cancel
-                        </Button>
-                      </div>
+            <Card className="no-print border-slate-200">
+              <CardContent className="p-5 space-y-3">
+                <p className="text-xs font-semibold text-slate-700">
+                  Prefer not to participate in the food-donation programme?
+                </p>
+                {!declineConfirm ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setDeclineConfirm(true)}
+                  >
+                    <XCircle className="h-4 w-4 text-rose-600" />
+                    Decline Agreement (No Event ID)
+                  </Button>
+                ) : (
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 space-y-3">
+                    <p className="text-xs font-bold text-rose-900">
+                      Confirm Decline — No Event ID Will Be Created
+                    </p>
+                    <p className="text-xs text-rose-800">
+                      Your function proceeds normally. The Mahal Manager may still use
+                      the anonymous Manual Surplus-Only route if unexpected surplus
+                      remains — without any reference to your name or event.
+                    </p>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        onClick={handleDecline}
+                      >
+                        Confirm Decline
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setDeclineConfirm(false)}
+                      >
+                        Cancel
+                      </Button>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
