@@ -51,7 +51,7 @@ export function MahalDashboard() {
   const [tab, setTab] = useState<MahalTab>("overview");
 
   // Section 5: Register Event (NO attendee count or prepared-food quantity!)
-  const [eventType, setEventType] = useState("Wedding Reception");
+  const [eventType, setEventType] = useState("");
   const [eventTitle, setEventTitle] = useState("");
   const [clientName, setClientName] = useState("");
   const [clientMobile, setClientMobile] = useState("");
@@ -101,7 +101,7 @@ export function MahalDashboard() {
 
   const handleRegisterBooking = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!eventTitle.trim() || !clientName.trim() || !clientMobile.trim()) return;
+    if (!eventType.trim() || !eventTitle.trim() || !clientName.trim() || !clientMobile.trim()) return;
     const reqRef = `REQ-${Math.floor(2000 + Math.random() * 7000)}`;
     addMahalEvent({
       id: reqRef,
@@ -110,7 +110,7 @@ export function MahalDashboard() {
       district: session?.district ?? "Madurai",
       lat: 9.9195,
       lng: 78.0975,
-      eventType,
+      eventType: eventType.trim(),
       eventTitle: eventTitle.trim(),
       eventDate,
       startTime,
@@ -132,6 +132,7 @@ export function MahalDashboard() {
     setCreatedReqNotice(
       `Booking request ${reqRef} logged (not an Event ID yet). Send the Client Digital Agreement so the client can sign.`
     );
+    setEventType("");
     setEventTitle("");
     setClientName("");
     setClientMobile("");
@@ -317,20 +318,16 @@ export function MahalDashboard() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700">
+                  <label htmlFor="mahal-event-type" className="text-xs font-bold text-slate-700">
                     Event Type *
                   </label>
-                  <select
+                  <Input
+                    id="mahal-event-type"
+                    required
+                    placeholder="e.g., Wedding Reception, Seemantham, Engagement"
                     value={eventType}
                     onChange={(e) => setEventType(e.target.value)}
-                    className="flex min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
-                  >
-                    <option>Wedding Reception</option>
-                    <option>Muhurtham / Marriage Ceremony</option>
-                    <option>Engagement / Betrothal</option>
-                    <option>Golden Jubilee / Family Feast</option>
-                    <option>Corporate / Community Event</option>
-                  </select>
+                  />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700">

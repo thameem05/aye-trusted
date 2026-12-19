@@ -23,14 +23,18 @@ export function generateFormattedEventId(
   mahalCode = "SK14",
   eventDate = "2026-12-20"
 ): string {
-  const typeMap: Record<string, string> = {
-    "Wedding Reception": "MR",
-    "Muhurtham / Marriage Ceremony": "MU",
-    "Engagement / Betrothal": "EN",
-    "Golden Jubilee / Family Feast": "FF",
-    "Corporate / Community Event": "CE",
-  };
-  const prefix = typeMap[eventType] ?? "EV";
+  const words = eventType
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean);
+  const prefix =
+    words.length >= 2
+      ? `${words[0][0]}${words[1][0]}`
+      : words.length === 1 && words[0].length >= 2
+      ? words[0].slice(0, 2)
+      : "EV";
   const parts = eventDate.split("-");
   const ddmmyy =
     parts.length === 3
