@@ -26,7 +26,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { InteractiveTabBar, type InteractiveTabItem } from "@/components/ui/InteractiveTabBar";
-import { cn } from "@/lib/utils";
 
 type AdminTab =
   | "overview"
