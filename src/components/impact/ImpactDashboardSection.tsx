@@ -89,11 +89,11 @@ export function ImpactDashboardSection({
         </div>
 
         {/* Preview State Toggle for testing 0 events, skeletons, and unavailable */}
-        <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xs">
+        <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-2.5 shadow-xs">
           <div className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Preview Counter State
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
             {PREVIEW_OPTIONS.map((opt) => {
               const active = metricPreviewState === opt.value;
               return (
@@ -102,9 +102,9 @@ export function ImpactDashboardSection({
                   type="button"
                   onClick={() => setMetricPreviewState(opt.value)}
                   className={cn(
-                    "rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                    "rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer active:scale-[0.98]",
                     active
-                      ? "bg-emerald-700 text-white"
+                      ? "bg-emerald-700 text-white shadow-xs"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   )}
                 >
@@ -191,8 +191,9 @@ export function ImpactDashboardSection({
               <Card
                 key={metric.metric_key}
                 className={cn(
-                  "relative transition-all hover:border-emerald-300 hover:shadow-md",
-                  isZeroHighlight && "border-amber-300 bg-amber-50/30"
+                  "relative transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md",
+                  isZeroHighlight && "border-amber-300 bg-amber-50/40",
+                  isOpen && "ring-2 ring-emerald-500/35 border-emerald-400"
                 )}
               >
                 <CardContent className="flex h-full flex-col justify-between p-5">
@@ -219,7 +220,7 @@ export function ImpactDashboardSection({
                     </div>
 
                     <div className="mt-4 flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold tracking-tight text-slate-900">
+                      <span className="tabular-nums text-3xl font-extrabold tracking-tight text-slate-900">
                         {metric.metric_value.toLocaleString("en-IN")}
                       </span>
                       {metric.unit && (

@@ -93,7 +93,7 @@ export function VolunteerDashboard() {
       </div>
 
       {/* Sub-tabs */}
-      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+      <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xs">
         {TABS.map((t) => (
           <button
             key={t.id}

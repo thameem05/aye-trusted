@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -21,23 +21,37 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
+const EXPLORE_LINKS = [
   { href: "/", label: "Home" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/donate-food", label: "Donate Food" },
-  { href: "/join-mahal", label: "Join as Mahal" },
-  { href: "/join-ngo", label: "Join as NGO" },
   { href: "/ngo-directory", label: "NGO Directory" },
   { href: "/our-impact", label: "Our Impact" },
+];
+
+const PARTNER_LINKS = [
+  { href: "/join-mahal", label: "Join as Mahal" },
+  { href: "/join-ngo", label: "Join as NGO" },
   { href: "/agreement", label: "Manager Agreement" },
   { href: "/client-agreement", label: "Client Signature" },
 ];
+
+const NAV_LINKS = [...EXPLORE_LINKS, ...PARTNER_LINKS];
 
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { hydrated, session, signedAgreement, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   const handleLogout = () => {
     logout();
@@ -79,10 +93,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap",
+                  "rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all whitespace-nowrap",
                   active
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/80 shadow-2xs"
+                    : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
                 )}
               >
                 {item.label}
@@ -194,30 +208,66 @@ export function Navbar() {
 
       {/* Mobile / Tablet Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 xl:hidden">
-          <nav
-            aria-label="Mobile Navigation"
-            className="grid grid-cols-1 gap-1 sm:grid-cols-2"
-          >
-            {NAV_LINKS.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
-                    active
-                      ? "bg-emerald-50 text-emerald-800"
-                      : "text-slate-700 hover:bg-slate-100"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+        <div className="animate-fade-up max-h-[82vh] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-3 backdrop-blur-md xl:hidden shadow-lg">
+          <div className="space-y-4">
+            <div>
+              <p className="mb-1.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                Explore &amp; Donate
+              </p>
+              <nav
+                aria-label="Mobile Explore Navigation"
+                className="grid grid-cols-1 gap-1 sm:grid-cols-2"
+              >
+                {EXPLORE_LINKS.map((item) => {
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold transition-all",
+                        active
+                          ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
+                          : "text-slate-700 hover:bg-slate-100"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div>
+              <p className="mb-1.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                Partner Onboarding &amp; Agreements
+              </p>
+              <nav
+                aria-label="Mobile Partner Navigation"
+                className="grid grid-cols-1 gap-1 sm:grid-cols-2"
+              >
+                {PARTNER_LINKS.map((item) => {
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold transition-all",
+                        active
+                          ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
+                          : "text-slate-700 hover:bg-slate-100"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
 
           <div className="mt-4 border-t border-slate-200 pt-4">
             {hydrated && session ? (

@@ -119,7 +119,7 @@ export function AdminDashboard() {
   return (
     <div className="space-y-6">
       {/* Admin Navigation Tabs (Section 13) */}
-      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+      <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xs">
         {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
