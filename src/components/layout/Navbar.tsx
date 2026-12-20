@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Menu,
   X,
-  Leaf,
   LogIn,
   LogOut,
   FileCheck2,
@@ -16,6 +15,7 @@ import {
   Settings,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -65,20 +65,10 @@ export function Navbar() {
         {/* Brand */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded-lg"
+          className="shrink-0 rounded-xl p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm">
-            <Leaf className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div className="leading-tight">
-            <span className="block text-base font-extrabold tracking-tight text-emerald-950">
-              AYE TRUSTED
-            </span>
-            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              Tamil Nadu Surplus Rescue
-            </span>
-          </div>
+          <BrandLogo variant="light" size="sm" />
         </Link>
 
         {/* Desktop Navigation */}

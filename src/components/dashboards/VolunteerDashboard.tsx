@@ -9,12 +9,14 @@ import {
   MailCheck,
   MapPin,
   Clock,
+  ArrowRight,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { InteractiveTabBar, type InteractiveTabItem } from "@/components/ui/InteractiveTabBar";
 import { cn } from "@/lib/utils";
 
 type VolunteerTab = "overview" | "polls" | "assignments" | "history";
@@ -76,11 +78,36 @@ export function VolunteerDashboard() {
     )
   );
 
-  const TABS: { id: VolunteerTab; label: string; count?: number }[] = [
-    { id: "overview", label: "Volunteer Profile" },
-    { id: "polls", label: "NGO Availability Polls", count: myPolls.length },
-    { id: "assignments", label: "Assigned Pickups & OTP", count: activeAssignments.length },
-    { id: "history", label: "Collection & Distribution History", count: completedAssignments.length },
+  const TABS: InteractiveTabItem<VolunteerTab>[] = [
+    {
+      id: "overview",
+      label: "Volunteer Profile",
+      icon: Users,
+      description: "Your NGO-verified volunteer credentials, preferred service zone, and transport details.",
+    },
+    {
+      id: "polls",
+      label: "NGO Availability Polls",
+      icon: Bell,
+      count: myPolls.length,
+      pulse: myPolls.length > 0,
+      description: "Respond to availability checks from your NGO coordinator before pickup dispatch.",
+    },
+    {
+      id: "assignments",
+      label: "Assigned Pickups & OTP",
+      icon: Truck,
+      count: activeAssignments.length,
+      pulse: activeAssignments.length > 0,
+      description: "Track active collection assignments and read your single-use Email pickup OTP.",
+    },
+    {
+      id: "history",
+      label: "Collection & Distribution History",
+      icon: CheckCircle2,
+      count: completedAssignments.length,
+      description: "Review completed rescue collections and verified recipient distribution logs.",
+    },
   ];
 
   return (
@@ -93,35 +120,12 @@ export function VolunteerDashboard() {
       </div>
 
       {/* Sub-tabs */}
-      <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xs">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={cn(
-              "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
-              tab === t.id
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            )}
-          >
-            <span>{t.label}</span>
-            {typeof t.count === "number" && t.count > 0 && (
-              <span
-                className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[10px]",
-                  tab === t.id
-                    ? "bg-white/20 text-white"
-                    : "bg-amber-100 text-amber-900"
-                )}
-              >
-                {t.count}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+      <InteractiveTabBar
+        items={TABS}
+        activeId={tab}
+        onChange={setTab}
+        ariaLabel="Volunteer workspace sections"
+      />
 
       {/* 1. PROFILE & OVERVIEW */}
       {tab === "overview" && (
@@ -175,39 +179,54 @@ export function VolunteerDashboard() {
           </Card>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-6">
-            <Card>
-              <CardContent className="p-5">
+            <button
+              type="button"
+              onClick={() => setTab("polls")}
+              className="group text-left rounded-2xl border border-slate-200/85 bg-white/95 p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md cursor-pointer"
+            >
+              <div className="flex items-center justify-between">
                 <p className="text-xs font-bold uppercase text-slate-500">
                   Availability Polls
                 </p>
-                <p className="mt-1 text-3xl font-extrabold text-amber-600">
-                  {myPolls.length}
-                </p>
-                <p className="mt-1 text-[11px] text-slate-500">From your NGO</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-5">
+                <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-emerald-700" />
+              </div>
+              <p className="mt-1.5 tabular-nums text-3xl font-extrabold text-amber-600">
+                {myPolls.length}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">From your NGO</p>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("assignments")}
+              className="group text-left rounded-2xl border border-slate-200/85 bg-white/95 p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md cursor-pointer"
+            >
+              <div className="flex items-center justify-between">
                 <p className="text-xs font-bold uppercase text-slate-500">
                   Active Assignments
                 </p>
-                <p className="mt-1 text-3xl font-extrabold text-emerald-700">
-                  {activeAssignments.length}
-                </p>
-                <p className="mt-1 text-[11px] text-slate-500">Ready for pickup</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-5">
+                <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-emerald-700" />
+              </div>
+              <p className="mt-1.5 tabular-nums text-3xl font-extrabold text-emerald-700">
+                {activeAssignments.length}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">Ready for pickup</p>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("history")}
+              className="group text-left rounded-2xl border border-slate-200/85 bg-white/95 p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md cursor-pointer"
+            >
+              <div className="flex items-center justify-between">
                 <p className="text-xs font-bold uppercase text-slate-500">
                   Completed Runs
                 </p>
-                <p className="mt-1 text-3xl font-extrabold text-slate-900">
-                  {completedAssignments.length}
-                </p>
-                <p className="mt-1 text-[11px] text-slate-500">Distributions logged</p>
-              </CardContent>
-            </Card>
+                <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-emerald-700" />
+              </div>
+              <p className="mt-1.5 tabular-nums text-3xl font-extrabold text-slate-900">
+                {completedAssignments.length}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">Distributions logged</p>
+            </button>
           </div>
         </div>
       )}

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { Leaf, Mail, ShieldCheck, PhoneCall, MapPin } from "lucide-react";
+import { Mail, ShieldCheck, PhoneCall, MapPin } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 export function Footer() {
   return (
@@ -9,14 +10,9 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & Mission */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2.5 text-white">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Leaf className="h-4 w-4" />
-              </span>
-              <span className="text-base font-extrabold tracking-tight">
-                AYE TRUSTED
-              </span>
-            </div>
+            <Link href="/" className="inline-block">
+              <BrandLogo variant="dark" size="sm" showSubtitle={false} />
+            </Link>
             <p className="text-sm leading-relaxed text-slate-400">
               A civic surplus-food rescue network connecting wedding halls (Mahals),
               organised functions, and families with verified charitable NGOs across

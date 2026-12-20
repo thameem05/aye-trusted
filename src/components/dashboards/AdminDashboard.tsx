@@ -14,6 +14,10 @@ import {
   History,
   CheckCircle2,
   Eye,
+  LayoutDashboard,
+  Users,
+  Radio,
+  ArrowRight,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { OsmMap } from "@/components/maps/OsmMap";
@@ -21,6 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { InteractiveTabBar, type InteractiveTabItem } from "@/components/ui/InteractiveTabBar";
 import { cn } from "@/lib/utils";
 
 type AdminTab =
@@ -104,76 +109,110 @@ export function AdminDashboard() {
     );
   }, [mahalEvents, eventSearch]);
 
-  const NAV_ITEMS: { id: AdminTab; label: string; count?: number }[] = [
-    { id: "overview", label: "Overview" },
-    { id: "mahal_approvals", label: "Mahal Approvals", count: stats.pendingMahals },
-    { id: "ngo_approvals", label: "NGO Approvals", count: stats.pendingNgos },
-    { id: "directories", label: "Directories" },
-    { id: "volunteers", label: "Volunteer Monitoring" },
-    { id: "ocr", label: "OCR Monitoring" },
-    { id: "issues", label: "Issue Reports", count: stats.openIssues },
-    { id: "trust", label: "Trust & Recognition" },
-    { id: "live_events", label: "Live Events & Event ID Search" },
+  const NAV_ITEMS: InteractiveTabItem<AdminTab>[] = [
+    {
+      id: "overview",
+      label: "Overview",
+      icon: LayoutDashboard,
+      description: "Platform totals derived directly from Mahals, NGOs, Event IDs, and audit logs.",
+    },
+    {
+      id: "mahal_approvals",
+      label: "Mahal Approvals",
+      icon: Building2,
+      count: stats.pendingMahals,
+      pulse: stats.pendingMahals > 0,
+      description: "Review Marriage Hall registrations, uploaded licences, and PaddleOCR verification scores.",
+    },
+    {
+      id: "ngo_approvals",
+      label: "NGO Approvals",
+      icon: HeartHandshake,
+      count: stats.pendingNgos,
+      pulse: stats.pendingNgos > 0,
+      description: "Inspect Trust certificates, OCR comparison matches, and approve NGO accounts.",
+    },
+    {
+      id: "directories",
+      label: "Directories",
+      icon: MapPin,
+      description: "Search approved Mahals and NGOs and manage Public Directory listing consent.",
+    },
+    {
+      id: "volunteers",
+      label: "Volunteer Monitoring",
+      icon: Users,
+      description: "Read-only governance view of NGO-registered volunteers and active availability polls.",
+    },
+    {
+      id: "ocr",
+      label: "OCR Monitoring",
+      icon: FileScan,
+      description: "Compare PaddleOCR extracted organization names & registration IDs against applicant inputs.",
+    },
+    {
+      id: "issues",
+      label: "Issue Reports",
+      icon: AlertTriangle,
+      count: stats.openIssues,
+      pulse: stats.openIssues > 0,
+      description: "Resolve operational escalation tickets submitted by Mahals, NGOs, and Volunteers.",
+    },
+    {
+      id: "trust",
+      label: "Trust & Recognition",
+      icon: Award,
+      description: "Review partner trust scores, recognition awards, and immutable agreement archives.",
+    },
+    {
+      id: "live_events",
+      label: "Live Events & Event ID Search",
+      icon: Radio,
+      description: "Inspect active rescues and trace client-signed Event IDs or manual surplus reports.",
+    },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Admin Navigation Tabs (Section 13) */}
-      <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xs">
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setTab(item.id)}
-            className={cn(
-              "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors cursor-pointer",
-              tab === item.id
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            )}
-          >
-            <span>{item.label}</span>
-            {typeof item.count === "number" && item.count > 0 && (
-              <span
-                className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[10px]",
-                  tab === item.id
-                    ? "bg-white/20 text-white"
-                    : "bg-amber-100 text-amber-900"
-                )}
-              >
-                {item.count}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+      {/* Admin Navigation Tabs (Interactive) */}
+      <InteractiveTabBar
+        items={NAV_ITEMS}
+        activeId={tab}
+        onChange={setTab}
+        ariaLabel="Admin governance sections"
+      />
 
       {/* 1. OVERVIEW */}
       {tab === "overview" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { label: "Registered Mahals", value: stats.registeredMahals, note: "From Mahal records" },
-              { label: "Registered NGOs", value: stats.registeredNgos, note: `${ngos.filter((n) => n.approved).length} approved` },
-              { label: "Registered Volunteers", value: stats.totalVolunteers, note: "NGO-managed (read-only)" },
-              { label: "Registered Events (Event ID)", value: stats.registeredEvents, note: "Client-signed events" },
-              { label: "Food Donated (Actual Handover)", value: `${stats.actualCollectedMeals} meals`, note: "Excludes uncollected estimates" },
-              { label: "Pending Mahal Approvals", value: stats.pendingMahals, note: "Separate queue" },
-              { label: "Pending NGO Approvals", value: stats.pendingNgos, note: "Separate queue" },
-              { label: "Open Issues", value: stats.openIssues, note: "Mahals, NGOs & Volunteers" },
+              { label: "Registered Mahals", value: stats.registeredMahals, note: "From Mahal records", targetTab: "directories" as AdminTab },
+              { label: "Registered NGOs", value: stats.registeredNgos, note: `${ngos.filter((n) => n.approved).length} approved`, targetTab: "directories" as AdminTab },
+              { label: "Registered Volunteers", value: stats.totalVolunteers, note: "NGO-managed (read-only)", targetTab: "volunteers" as AdminTab },
+              { label: "Registered Events (Event ID)", value: stats.registeredEvents, note: "Client-signed events", targetTab: "live_events" as AdminTab },
+              { label: "Food Donated (Actual Handover)", value: `${stats.actualCollectedMeals} meals`, note: "Excludes uncollected estimates", targetTab: "live_events" as AdminTab },
+              { label: "Pending Mahal Approvals", value: stats.pendingMahals, note: "Separate queue", targetTab: "mahal_approvals" as AdminTab },
+              { label: "Pending NGO Approvals", value: stats.pendingNgos, note: "Separate queue", targetTab: "ngo_approvals" as AdminTab },
+              { label: "Open Issues", value: stats.openIssues, note: "Mahals, NGOs & Volunteers", targetTab: "issues" as AdminTab },
             ].map((card) => (
-              <Card key={card.label}>
-                <CardContent className="p-5">
+              <button
+                key={card.label}
+                type="button"
+                onClick={() => setTab(card.targetTab)}
+                className="group text-left rounded-2xl border border-slate-200/85 bg-white/95 p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md cursor-pointer active:scale-[0.99]"
+              >
+                <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     {card.label}
                   </p>
-                  <p className="mt-1.5 text-2xl font-extrabold text-slate-900">
-                    {card.value}
-                  </p>
-                  <p className="mt-1 text-[11px] text-slate-500">{card.note}</p>
-                </CardContent>
-              </Card>
+                  <ArrowRight className="h-3.5 w-3.5 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+                </div>
+                <p className="mt-1.5 tabular-nums text-2xl font-extrabold text-slate-900">
+                  {card.value}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500">{card.note}</p>
+              </button>
             ))}
           </div>
 

@@ -19,6 +19,9 @@ import {
   Eye,
   EyeOff,
   Award,
+  LayoutDashboard,
+  Clock,
+  ArrowRight,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +35,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { InteractiveTabBar, type InteractiveTabItem } from "@/components/ui/InteractiveTabBar";
 import { cn } from "@/lib/utils";
 
 type NgoTab =
@@ -165,24 +169,70 @@ export function NgoDashboard() {
 
   const activeVolunteers = ngoVolunteers.filter((v) => v.status === "Active");
 
-  const TABS: { id: NgoTab; label: string; badge?: number }[] = [
-    { id: "overview", label: "Overview" },
-    { id: "pre_alerts", label: "Pre-Food Alerts", badge: preFoodAlerts.length },
-    { id: "food_alerts", label: "Actual Surplus Alerts", badge: availableReports.length },
-    { id: "volunteer_roster", label: "Volunteer Roster" },
-    { id: "volunteer_polling", label: "Availability Polling" },
-    { id: "allocation", label: "Allocation & Assignment" },
+  const TABS: InteractiveTabItem<NgoTab>[] = [
+    {
+      id: "overview",
+      label: "Overview",
+      icon: LayoutDashboard,
+      description: "Organization status, active volunteers, incoming alerts, and public directory toggle.",
+    },
+    {
+      id: "pre_alerts",
+      label: "Pre-Food Alerts",
+      icon: Clock,
+      count: preFoodAlerts.length,
+      pulse: preFoodAlerts.length > 0,
+      description: "Preliminary 30-min notices from Mahals before service concludes (prepare team readiness).",
+    },
+    {
+      id: "food_alerts",
+      label: "Actual Surplus Alerts",
+      icon: Bell,
+      count: availableReports.length,
+      pulse: availableReports.length > 0,
+      description: "Confirmed available surplus reports from Mahals ready for NGO review.",
+    },
+    {
+      id: "volunteer_roster",
+      label: "Volunteer Roster",
+      icon: Users,
+      count: activeVolunteers.length,
+      description: "Onboard, verify identity checks, and manage active volunteers within your NGO.",
+    },
+    {
+      id: "volunteer_polling",
+      label: "Availability Polling",
+      icon: ClipboardList,
+      description: "Poll volunteers on availability, preferred areas, and transport before accepting food.",
+    },
+    {
+      id: "allocation",
+      label: "Allocation & Assignment",
+      icon: Truck,
+      description: "Accept partial or full meal quantities and assign a Volunteer Head & arrival ETA.",
+    },
     {
       id: "collection",
       label: "Collection Tracking",
-      badge: pendingCollection.length,
+      icon: MailCheck,
+      count: pendingCollection.length,
+      pulse: pendingCollection.length > 0,
+      description: "Monitor pickup progress and Email OTP confirmation with the Mahal Manager.",
     },
     {
       id: "distribution",
       label: "Distribution",
-      badge: pendingDistribution.length,
+      icon: CheckCircle2,
+      count: pendingDistribution.length,
+      pulse: pendingDistribution.length > 0,
+      description: "Record food inspection outcomes, handed-over quantities, and recipient acknowledgements.",
     },
-    { id: "agreement", label: "NGO Agreement" },
+    {
+      id: "agreement",
+      label: "NGO Agreement",
+      icon: FileCheck2,
+      description: "View your signed NGO Participation Agreement or update digital authorization.",
+    },
   ];
 
   const handleAddVolunteer = (e: React.FormEvent) => {
@@ -287,78 +337,63 @@ export function NgoDashboard() {
       </Card>
 
       {/* Tab Navigation */}
-      <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xs">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={cn(
-              "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
-              tab === t.id
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            )}
-          >
-            {t.label}
-            {typeof t.badge === "number" && t.badge > 0 && (
-              <span
-                className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[10px]",
-                  tab === t.id
-                    ? "bg-white/20 text-white"
-                    : "bg-amber-100 text-amber-900"
-                )}
-              >
-                {t.badge}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+      <InteractiveTabBar
+        items={TABS}
+        activeId={tab}
+        onChange={setTab}
+        ariaLabel="NGO workspace sections"
+      />
 
       {/* ───────────────── OVERVIEW ───────────────── */}
       {tab === "overview" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card>
-              <CardContent className="p-5">
-                <p className="text-xs font-bold uppercase text-slate-500">Total Volunteers</p>
-                <p className="mt-1 text-3xl font-extrabold text-emerald-700">
-                  {ngoVolunteers.length}
+            {[
+              {
+                label: "Total Volunteers",
+                value: ngoVolunteers.length,
+                valueColor: "text-emerald-700",
+                note: `${activeVolunteers.length} active`,
+                targetTab: "volunteer_roster" as NgoTab,
+              },
+              {
+                label: "Incoming Alerts",
+                value: availableReports.length,
+                valueColor: "text-amber-600",
+                note: "Awaiting NGO response",
+                targetTab: "food_alerts" as NgoTab,
+              },
+              {
+                label: "Pending Collection",
+                value: pendingCollection.length,
+                valueColor: "text-slate-900",
+                note: "OTP not yet verified",
+                targetTab: "collection" as NgoTab,
+              },
+              {
+                label: "Pending Distribution",
+                value: pendingDistribution.length,
+                valueColor: "text-slate-900",
+                note: "OTP verified, awaiting dispatch",
+                targetTab: "distribution" as NgoTab,
+              },
+            ].map((kpi) => (
+              <button
+                key={kpi.label}
+                type="button"
+                onClick={() => setTab(kpi.targetTab)}
+                className="group text-left rounded-2xl border border-slate-200/85 bg-white/95 p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md cursor-pointer active:scale-[0.99]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold uppercase text-slate-500">{kpi.label}</p>
+                  <ArrowRight className="h-3.5 w-3.5 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+                </div>
+                <p className={cn("mt-1.5 tabular-nums text-3xl font-extrabold", kpi.valueColor)}>
+                  {kpi.value}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-500">
-                  {activeVolunteers.length} active
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-5">
-                <p className="text-xs font-bold uppercase text-slate-500">Incoming Alerts</p>
-                <p className="mt-1 text-3xl font-extrabold text-amber-600">
-                  {availableReports.length}
-                </p>
-                <p className="mt-1 text-[11px] text-slate-500">Awaiting NGO response</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-5">
-                <p className="text-xs font-bold uppercase text-slate-500">Pending Collection</p>
-                <p className="mt-1 text-3xl font-extrabold text-slate-900">
-                  {pendingCollection.length}
-                </p>
-                <p className="mt-1 text-[11px] text-slate-500">OTP not yet verified</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-5">
-                <p className="text-xs font-bold uppercase text-slate-500">Pending Distribution</p>
-                <p className="mt-1 text-3xl font-extrabold text-slate-900">
-                  {pendingDistribution.length}
-                </p>
-                <p className="mt-1 text-[11px] text-slate-500">OTP verified, awaiting dispatch</p>
-              </CardContent>
-            </Card>
+                <p className="mt-1 text-[11px] text-slate-500">{kpi.note}</p>
+              </button>
+            ))}
           </div>
 
           {/* NGO Profile Card */}

@@ -25,6 +25,7 @@ import { formatISTTimestamp, generateDocumentHash, cn } from "@/lib/utils";
 import { SignaturePadModal } from "@/components/agreements/SignaturePadModal";
 import { PrintableParticipationAgreement } from "@/components/agreements/PrintableParticipationAgreement";
 import { PageHeroBanner } from "@/components/layout/PageHeroBanner";
+import { InteractiveTabBar, type InteractiveTabItem } from "@/components/ui/InteractiveTabBar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -210,56 +211,49 @@ export default function AgreementPage() {
       </div>
 
       {/* Sub-navigation Tabs */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
-          <button
-            type="button"
-            onClick={() => setActiveTab("current")}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold cursor-pointer",
-              activeTab === "current"
-                ? "bg-slate-900 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            )}
-          >
-            <FileText className="h-3.5 w-3.5" />
-            Current Agreement
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("history")}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold cursor-pointer",
-              activeTab === "history"
-                ? "bg-slate-900 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            )}
-          >
-            <History className="h-3.5 w-3.5" />
-            Agreement History (
-            {agreementHistory.length +
-              (signedAgreement ? 1 : 0) +
-              (ngoSignedAgreement ? 1 : 0)}
-            )
-          </button>
-          {!isNgoScope && (
-            <button
-              type="button"
-              onClick={() => setActiveTab("change_manager")}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold cursor-pointer",
-                activeTab === "change_manager"
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:bg-slate-100"
-              )}
-            >
-              <UserCog className="h-3.5 w-3.5" />
-              Change Manager Process
-            </button>
-          )}
+      <div className="no-print flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex-1">
+          <InteractiveTabBar
+            activeId={activeTab}
+            onChange={setActiveTab}
+            ariaLabel="Agreement management sections"
+            items={
+              [
+                {
+                  id: "current",
+                  label: "Current Agreement",
+                  icon: FileText,
+                  description:
+                    "Review terms, verify document hash, sign digitally, or print.",
+                },
+                {
+                  id: "history",
+                  label: "Agreement History",
+                  icon: History,
+                  count:
+                    agreementHistory.length +
+                    (signedAgreement ? 1 : 0) +
+                    (ngoSignedAgreement ? 1 : 0),
+                  description:
+                    "Immutable audit archive of signed and superseded agreements.",
+                },
+                ...(!isNgoScope
+                  ? [
+                      {
+                        id: "change_manager" as const,
+                        label: "Change Manager Process",
+                        icon: UserCog,
+                        description:
+                          "Transfer Mahal authority while preserving signed history.",
+                      },
+                    ]
+                  : []),
+              ] as InteractiveTabItem<"current" | "history" | "change_manager">[]
+            }
+          />
         </div>
 
-        <Link href="/client-agreement">
+        <Link href="/client-agreement" className="shrink-0">
           <Button size="sm" variant="outline">
             <PenTool className="h-3.5 w-3.5" />
             Go to Event Client Digital Signature

@@ -14,6 +14,8 @@ import {
   Truck,
   FileCheck2,
   ShieldAlert,
+  LayoutDashboard,
+  ArrowRight,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { InteractiveTabBar, type InteractiveTabItem } from "@/components/ui/InteractiveTabBar";
 import { cn } from "@/lib/utils";
 
 type MahalTab =
@@ -170,13 +173,50 @@ export function MahalDashboard() {
     .filter((n) => n.approved)
     .reduce((s, n) => s + n.activeVolunteers, 0);
 
-  const TABS: { id: MahalTab; label: string }[] = [
-    { id: "overview", label: "Overview" },
-    { id: "register_event", label: "Register Event" },
-    { id: "events", label: "Events & Alerts" },
-    { id: "manual_surplus", label: "Manual Surplus Report" },
-    { id: "collection", label: "Collection Tracking (Email OTP)" },
-    { id: "issues", label: "Report Issue" },
+  const activeOtpCount = mahalEvents.filter((e) => e.allocations.length > 0).length;
+
+  const TABS: InteractiveTabItem<MahalTab>[] = [
+    {
+      id: "overview",
+      label: "Overview",
+      icon: LayoutDashboard,
+      description: "Live snapshot of client-signed Event IDs, pending requests, and volunteer pool.",
+    },
+    {
+      id: "register_event",
+      label: "Register Event",
+      icon: Plus,
+      description: "Create a planned booking request and initiate Client Digital Signature (no food guess upfront).",
+    },
+    {
+      id: "events",
+      label: "Events & Alerts",
+      icon: Bell,
+      count: pendingClient.length + confirmedEvents.length,
+      pulse: pendingClient.length > 0,
+      description: "Manage Client Agreement status, 30-min Pre-Food Alerts, and actual post-event surplus.",
+    },
+    {
+      id: "manual_surplus",
+      label: "Manual Surplus Report",
+      icon: FileWarning,
+      count: manualReports.length,
+      description: "Client-declined fallback route: report unexpected surplus without creating an Event ID.",
+    },
+    {
+      id: "collection",
+      label: "Collection Tracking (Email OTP)",
+      icon: MailCheck,
+      count: activeOtpCount,
+      pulse: activeOtpCount > 0,
+      description: "Issue single-use Email OTP to assigned Volunteer Leaders and verify food handover.",
+    },
+    {
+      id: "issues",
+      label: "Report Issue",
+      icon: ShieldAlert,
+      description: "Escalate collection delays, volunteer mismatch, or timing issues directly to Admin.",
+    },
   ];
 
   return (
@@ -225,72 +265,74 @@ export function MahalDashboard() {
         </CardContent>
       </Card>
 
-      {/* Dashboard Area Tabs (Section 3) */}
-      <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xs">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={cn(
-              "shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
-              tab === t.id
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            )}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      {/* Dashboard Area Tabs (Interactive Navigation) */}
+      <InteractiveTabBar
+        items={TABS}
+        activeId={tab}
+        onChange={setTab}
+        ariaLabel="Mahal Manager workspace sections"
+      />
 
       {/* 1. OVERVIEW */}
       {tab === "overview" && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-xs font-bold uppercase text-slate-500">
-                Confirmed Event IDs
+          {[
+            {
+              label: "Confirmed Event IDs",
+              value: confirmedEvents.length,
+              valueColor: "text-emerald-700",
+              note: "Client signed digitally",
+              targetTab: "events" as MahalTab,
+              cta: "Open Events",
+            },
+            {
+              label: "Awaiting Client Signature",
+              value: pendingClient.length,
+              valueColor: "text-amber-600",
+              note: "Non-event booking requests",
+              targetTab: "events" as MahalTab,
+              cta: "Manage Requests",
+            },
+            {
+              label: "Manual Surplus Reports",
+              value: manualReports.length,
+              valueColor: "text-slate-900",
+              note: "Client declined fallback",
+              targetTab: "manual_surplus" as MahalTab,
+              cta: "Report Surplus",
+            },
+            {
+              label: "District NGO Volunteer Pool",
+              value: totalVolsAcrossNgos,
+              valueColor: "text-slate-900",
+              note: "Count view only (NGO-managed)",
+              targetTab: "collection" as MahalTab,
+              cta: "Track Collections",
+            },
+          ].map((kpi) => (
+            <button
+              key={kpi.label}
+              type="button"
+              onClick={() => setTab(kpi.targetTab)}
+              className="group text-left rounded-2xl border border-slate-200/85 bg-white/95 p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md cursor-pointer active:scale-[0.99]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase text-slate-500">
+                  {kpi.label}
+                </p>
+                <ArrowRight className="h-3.5 w-3.5 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+              </div>
+              <p className={cn("mt-1.5 tabular-nums text-3xl font-extrabold", kpi.valueColor)}>
+                {kpi.value}
               </p>
-              <p className="mt-1 text-3xl font-extrabold text-emerald-700">
-                {confirmedEvents.length}
-              </p>
-              <p className="mt-1 text-[11px] text-slate-500">Client signed digitally</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-xs font-bold uppercase text-slate-500">
-                Awaiting Client Signature
-              </p>
-              <p className="mt-1 text-3xl font-extrabold text-amber-600">
-                {pendingClient.length}
-              </p>
-              <p className="mt-1 text-[11px] text-slate-500">Non-event booking requests</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-xs font-bold uppercase text-slate-500">
-                Manual Surplus Reports
-              </p>
-              <p className="mt-1 text-3xl font-extrabold text-slate-900">
-                {manualReports.length}
-              </p>
-              <p className="mt-1 text-[11px] text-slate-500">Client declined fallback</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-xs font-bold uppercase text-slate-500">
-                District NGO Volunteer Pool
-              </p>
-              <p className="mt-1 text-3xl font-extrabold text-slate-900">
-                {totalVolsAcrossNgos}
-              </p>
-              <p className="mt-1 text-[11px] text-slate-500">Count view only (NGO-managed)</p>
-            </CardContent>
-          </Card>
+              <div className="mt-1.5 flex items-center justify-between text-[11px]">
+                <span className="text-slate-500">{kpi.note}</span>
+                <span className="font-semibold text-emerald-700 opacity-0 transition-opacity group-hover:opacity-100">
+                  {kpi.cta}
+                </span>
+              </div>
+            </button>
+          ))}
         </div>
       )}
 
